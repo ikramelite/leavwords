@@ -113,9 +113,31 @@ export const user = {
   }),
 }
 
+// Usage & Plan
+export const usage = {
+  get: () => fetchApi('/api/usage'),
+}
+
+// Billing
+export const billing = {
+  createCheckout: ({ plan, interval }) =>
+    fetchApi('/api/billing/checkout', {
+      method: 'POST',
+      body: JSON.stringify({ plan, interval }),
+    }),
+}
+
 // Health
 export const health = {
   check: () => fetchApi('/api/health', { skipAuth: true }),
+}
+
+// Support Tickets
+export const supportTickets = {
+  create: (data) => fetchApi('/api/support-tickets', {
+    method: 'POST',
+    body: JSON.stringify(data),
+  }),
 }
 
 export { ApiError }

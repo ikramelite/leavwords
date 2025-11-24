@@ -38,7 +38,16 @@ router.put('/', async (req, res) => {
   }
 
   try {
+    const user = await db.findUserById(req.user.id);
+    const planTier = require('../utils/plans').normalizePlan(user?.plan_tier);
+    const limits = require('../utils/plans').getPlanLimits(planTier);
+
     const cleanDomains = domains.map(d => d.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/$/, '')).filter(Boolean);
+
+    if (Number.isFinite(limits.domains) && cleanDomains.length > limits.domains) {
+      return res.status(402).json({ error: `Your plan allows up to ${limits.domains} domain${limits.domains === 1 ? '' : 's'}. Please upgrade to add more.` });
+    }
+
     await db.updateAllowedDomains(req.user.id, cleanDomains);
     return res.json({ domains: cleanDomains });
   } catch (err) {

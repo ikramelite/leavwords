@@ -21,13 +21,15 @@ router.get('/', async (req, res) => {
     // Get user's questions and settings
     const questions = await db.listQuestions(user.id);
     const settings = await db.getSettings(user.id);
+    // Allow preview overrides via query params (does not persist)
+    const q = req.query || {};
     const design = {
-      primaryColor: '#4F46E5',
-      backgroundColor: '#ffffff',
-      textColor: '#111827',
-      buttonColor: '#4F46E5',
-      fontFamily: 'Inter',
-      customCSS: ''
+      primaryColor: (q.primary_color || settings.primary_color || '#4F46E5'),
+      backgroundColor: (q.background_color || settings.background_color || '#ffffff'),
+      textColor: (q.text_color || settings.text_color || '#111827'),
+      buttonColor: (q.button_color || settings.button_color || '#4F46E5'),
+      fontFamily: (q.font_family || settings.font_family || 'Inter'),
+      customCSS: (q.custom_css || settings.custom_css || ''),
     };
 
     // Basic sanitizer/escape to safely inject into HTML
@@ -48,7 +50,11 @@ router.get('/', async (req, res) => {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Feedback</title>
-  ${design.fontFamily && design.fontFamily !== 'Inter' ? `<link href="https://fonts.googleapis.com/css2?family=${design.fontFamily.replace(/ /g, '+')}:wght@400;500;600;700&display=swap" rel="stylesheet">` : ''}
+  ${design.fontFamily && design.fontFamily !== 'Inter' && design.fontFamily !== 'System UI' ? `
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=${design.fontFamily.replace(/ /g, '+')}:wght@400;500;600;700&display=swap" rel="stylesheet">
+  ` : ''}
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -74,7 +80,7 @@ router.get('/', async (req, res) => {
       color: ${design.textColor};
       line-height: 1.3;
       letter-spacing: -0.02em;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: '${design.fontFamily}', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
     .subtitle {
       display: none;
@@ -110,7 +116,7 @@ router.get('/', async (req, res) => {
       color: ${design.textColor};
       font-weight: 500;
       line-height: 1.5;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: '${design.fontFamily}', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
     input[type="checkbox"] {
       width: 24px;
@@ -135,7 +141,7 @@ router.get('/', async (req, res) => {
       padding-top: 16px;
       margin-top: 16px;
       border-top: 1px solid rgba(0, 0, 0, 0.1);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: '${design.fontFamily}', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
     .textarea-label-optional {
       color: #9CA3AF;

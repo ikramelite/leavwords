@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS profiles (
   api_key UUID UNIQUE NOT NULL DEFAULT uuid_generate_v4(),
   site_key UUID UNIQUE NOT NULL DEFAULT uuid_generate_v4(),
   allowed_domains TEXT[] DEFAULT '{}',
+  plan_tier TEXT NOT NULL DEFAULT 'free',
   design_settings JSONB DEFAULT NULL,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
@@ -60,6 +61,22 @@ CREATE TABLE IF NOT EXISTS settings (
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 
+-- Support tickets table
+CREATE TABLE IF NOT EXISTS support_tickets (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  user_id UUID NOT NULL REFERENCES profiles(user_id) ON DELETE CASCADE,
+  subject VARCHAR(200) NOT NULL,
+  category VARCHAR(20) NOT NULL CHECK (category IN ('issue','billing','feature','other')),
+  priority VARCHAR(20) NOT NULL CHECK (priority IN ('low','normal','high','urgent')),
+  message TEXT NOT NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'open',
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+-- Add plan tier to profiles for feature gating and limits (idempotent for updates)
+ALTER TABLE profiles
+  ADD COLUMN IF NOT EXISTS plan_tier TEXT NOT NULL DEFAULT 'free';
+
 -- ============================================
 -- INDEXES
 -- ============================================
@@ -71,6 +88,8 @@ CREATE INDEX IF NOT EXISTS idx_questions_user_id ON questions(user_id);
 CREATE INDEX IF NOT EXISTS idx_questions_active ON questions(user_id, is_active);
 CREATE INDEX IF NOT EXISTS idx_feedback_user_id ON feedback(user_id);
 CREATE INDEX IF NOT EXISTS idx_feedback_created ON feedback(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_support_tickets_user ON support_tickets(user_id);
+CREATE INDEX IF NOT EXISTS idx_support_tickets_created ON support_tickets(created_at DESC);
 
 -- ============================================
 -- FUNCTIONS
@@ -116,6 +135,8 @@ ALTER TABLE feedback FORCE ROW LEVEL SECURITY;
 
 ALTER TABLE settings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE settings FORCE ROW LEVEL SECURITY;
+ALTER TABLE support_tickets ENABLE ROW LEVEL SECURITY;
+ALTER TABLE support_tickets FORCE ROW LEVEL SECURITY;
 
 -- Minimal owner-only RLS policies (adjust as needed)
 DO $$ BEGIN
@@ -160,6 +181,15 @@ DO $$ BEGIN
   END IF;
 END $$;
 
+DO $$ BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies WHERE schemaname = 'public' AND tablename = 'support_tickets' AND policyname = 'support_tickets_owner_all'
+  ) THEN
+    CREATE POLICY support_tickets_owner_all ON support_tickets
+      USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+  END IF;
+END $$;
+
 -- ============================================
 -- ============================================
 
@@ -192,6 +222,7 @@ COMMENT ON COLUMN profiles.occupation_title IS 'User occupation or job title';
 COMMENT ON TABLE questions IS 'Survey questions shown in popup (all multiple-choice)';
 COMMENT ON TABLE feedback IS 'User-submitted feedback from popups';
 COMMENT ON TABLE settings IS 'Popup behavior settings (close button, frequency)';
+COMMENT ON TABLE support_tickets IS 'Support inquiries created by users from Help Center';
 
 -- ============================================
 -- VERIFICATION

@@ -65,6 +65,9 @@ router.get('/:site_key.js', async (req, res) => {
     // Get user's popup settings
     const settings = await db.getSettings(user.id);
     const showOnEveryPageLoad = settings?.show_on_every_page_load !== false; // Default true
+    const popupBorderRadius = Number.isFinite(settings?.popup_border_radius)
+      ? settings.popup_border_radius
+      : 4;
 
     // Generate the embed loader script
     const loaderScript = `
@@ -75,10 +78,18 @@ router.get('/:site_key.js', async (req, res) => {
   const PARENT_URL = window.location.href;
   const EMBED_URL = '${req.protocol}://${req.get('host')}/embed-frame?key=' + SITE_KEY + '&parent=' + encodeURIComponent(PARENT_URL);
   const SHOW_ON_EVERY_LOAD = ${showOnEveryPageLoad};
+  const POPUP_RADIUS = ${popupBorderRadius};
   
   let modalShown = false;
   let exitIntentTriggered = false;
   let iframe = null;
+  const mobileGestureState = {
+    touchStartY: null,
+    touchStartTime: 0,
+    recentSwipeTime: 0,
+    popstatePrimed: false,
+    popstateUsed: false,
+  };
 
   // Check if already shown
   function shouldShowPopup() {
@@ -112,7 +123,7 @@ router.get('/:site_key.js', async (req, res) => {
     iframe.style.cssText = \`
       background: white;
       border: none;
-      border-radius: 4px;
+      border-radius: \${POPUP_RADIUS}px;
       max-width: 500px;
       width: 100%;
       height: auto;
@@ -199,6 +210,62 @@ router.get('/:site_key.js', async (req, res) => {
     });
   }
 
+  // Side-edge tracking keeps legacy top detection untouched (Edge-friendly)
+  function setupSideEdgeExitIntent() {
+    const userAgent = navigator.userAgent || '';
+    const baseSideThreshold = 18;
+    const edgeSpecificThreshold = 12;
+    const sideVelocityTrigger = 25;
+    const isEdgeBrowser = /Edg\\//.test(userAgent); // double-escape slash so the client regex sees /Edg\//
+    let lastMouseX = null;
+
+    function getLeftThreshold() {
+      return isEdgeBrowser ? Math.max(8, edgeSpecificThreshold) : baseSideThreshold;
+    }
+
+    function getRightThreshold() {
+      return Math.max(0, window.innerWidth - baseSideThreshold);
+    }
+
+    document.addEventListener('mousemove', (e) => {
+      if (exitIntentTriggered) return;
+      const currentX = e.clientX;
+      if (typeof currentX !== 'number') return;
+      if (lastMouseX === null) {
+        lastMouseX = currentX;
+        return;
+      }
+      const deltaX = lastMouseX - currentX;
+      lastMouseX = currentX;
+
+      if (deltaX > sideVelocityTrigger && currentX <= getLeftThreshold()) {
+        exitIntentTriggered = true;
+        showModal();
+        return;
+      }
+
+      if (deltaX < -sideVelocityTrigger && currentX >= getRightThreshold()) {
+        exitIntentTriggered = true;
+        showModal();
+      }
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      if (exitIntentTriggered) return;
+      const from = e.relatedTarget || e.toElement;
+      if (!from || from.nodeName === 'HTML') {
+        const clientX = e.clientX;
+        if (
+          typeof clientX === 'number' &&
+          (clientX <= getLeftThreshold() || clientX >= getRightThreshold())
+        ) {
+          exitIntentTriggered = true;
+          showModal();
+        }
+      }
+    });
+  }
+
   // Mobile exit intent detection (NO DELAY - instant detection)
   function setupMobileExitIntent() {
     let scrollData = [];
@@ -218,14 +285,132 @@ router.get('/:site_key.js', async (req, res) => {
         }
       }
     }, { passive: true });
+  }
+
+  // Fast upward swipe near the top chrome indicates exit intent
+  function setupMobileSwipeExitIntent() {
+    const SWIPE_DISTANCE = 120;
+    const SWIPE_DURATION = 350;
+    const TOP_ZONE = 80;
+
+    function resetTouchState() {
+      mobileGestureState.touchStartY = null;
+      mobileGestureState.touchStartTime = 0;
+    }
+
+    window.addEventListener('touchstart', (e) => {
+      if (exitIntentTriggered) return;
+      const touch = e.touches[0];
+      mobileGestureState.touchStartY = touch.clientY;
+      mobileGestureState.touchStartTime = Date.now();
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (exitIntentTriggered || mobileGestureState.touchStartY === null) return;
+      const touch = e.touches[0];
+      const deltaY = mobileGestureState.touchStartY - touch.clientY;
+      const duration = Date.now() - mobileGestureState.touchStartTime;
+      if (deltaY > SWIPE_DISTANCE && duration < SWIPE_DURATION) {
+        mobileGestureState.recentSwipeTime = Date.now();
+        if (touch.clientY < TOP_ZONE) {
+          exitIntentTriggered = true;
+          showModal();
+        }
+        resetTouchState();
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchend', resetTouchState);
+    window.addEventListener('touchcancel', resetTouchState);
+  }
+
+  // Rapid upward scroll from the bottom portion of the page indicates intent
+  function setupMobileScrollVelocityIntent() {
+    const BOTTOM_ZONE = 160;
+    const VELOCITY_DISTANCE = 180;
+    const MIN_VELOCITY = 0.6; // px per ms (~600px/sec)
+    let scrollWindow = [];
+
+    window.addEventListener('scroll', () => {
+      if (exitIntentTriggered) return;
+      const scrollY = window.scrollY;
+      const now = Date.now();
+      scrollWindow.push({ y: scrollY, time: now });
+      if (scrollWindow.length > 6) scrollWindow.shift();
+
+      const first = scrollWindow[0];
+      const last = scrollWindow[scrollWindow.length - 1];
+      if (!first || !last || last.time === first.time) return;
+
+      const delta = first.y - last.y;
+      const timeDiff = last.time - first.time;
+      const velocity = delta / timeDiff;
+      const docHeight = Math.max(
+        document.documentElement ? document.documentElement.scrollHeight : 0,
+        document.body ? document.body.scrollHeight : 0
+      );
+      const maxScroll = Math.max(0, docHeight - window.innerHeight);
+      const nearBottom = first.y >= Math.max(0, maxScroll - BOTTOM_ZONE);
+
+      if (nearBottom && delta > VELOCITY_DISTANCE && velocity > MIN_VELOCITY) {
+        exitIntentTriggered = true;
+        showModal();
+      }
+    }, { passive: true });
+  }
+
+  // Back button interception shows popup before navigation
+  function setupMobileBackNavigationIntercept() {
+    if (mobileGestureState.popstatePrimed) return;
+    if (!window.history || !window.history.pushState) return;
+    mobileGestureState.popstatePrimed = true;
+    try {
+      history.pushState({ __ffExitSentinel: Date.now() }, document.title, window.location.href);
+    } catch (err) {
+      mobileGestureState.popstatePrimed = false;
+      return;
+    }
+
+    const handlePopstate = () => {
+      if (mobileGestureState.popstateUsed || exitIntentTriggered) {
+        window.removeEventListener('popstate', handlePopstate);
+        return;
+      }
+      mobileGestureState.popstateUsed = true;
+      window.removeEventListener('popstate', handlePopstate);
+      exitIntentTriggered = true;
+      showModal();
+    };
+
+    window.addEventListener('popstate', handlePopstate);
+  }
+
+  // Visibility change + recent upward swipe mimics system navigation gestures
+  function setupMobileVisibilityIntent() {
+    const RECENT_SWIPE_WINDOW = 800;
 
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && !exitIntentTriggered) {
+        if (
+          mobileGestureState.recentSwipeTime &&
+          Date.now() - mobileGestureState.recentSwipeTime <= RECENT_SWIPE_WINDOW
+        ) {
+          exitIntentTriggered = true;
+          showModal();
+          return;
+        }
+
+        // Legacy behavior: still treat any hidden state as exit intent.
         exitIntentTriggered = true;
         showModal();
       }
     });
   }
+
+  // Testing checklist:
+  // Desktop: top exit (legacy) still works + left/right edges fire instantly.
+  // Edge: verify left gutter with vertical tabs still triggers.
+  // Mobile: upward swipe near top, fast pull from bottom, back button, and swipe + minimize (visibilitychange) all show the popup.
 
   // Initialize when DOM is ready
   if (document.readyState === 'loading') {
@@ -240,9 +425,14 @@ router.get('/:site_key.js', async (req, res) => {
     
     // Setup exit intent detection
     if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
-      setupMobileExitIntent();
+      setupMobileExitIntent(); // legacy scroll-to-top
+      setupMobileSwipeExitIntent();
+      setupMobileScrollVelocityIntent();
+      setupMobileBackNavigationIntercept();
+      setupMobileVisibilityIntent();
     } else {
-      setupDesktopExitIntent();
+      setupDesktopExitIntent(); // legacy top detection
+      setupSideEdgeExitIntent();
     }
   }
 })();

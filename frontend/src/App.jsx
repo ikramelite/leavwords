@@ -6,6 +6,7 @@ import { ThemeProvider } from '@/contexts/ThemeContext'
 import { Toaster } from '@/components/ui/toaster'
 import { ProtectedRoute } from '@/components/ProtectedRoute'
 import { DashboardLayout } from '@/components/DashboardLayout'
+import { GlobalLoader } from '@/components/GlobalLoader'
 
 // Pages
 import { Landing } from '@/pages/Landing'
@@ -39,6 +40,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <BrowserRouter>
+          <GlobalLoader />
           <Routes>
             {/* Public routes */}
             <Route path="/" element={<Landing />} />

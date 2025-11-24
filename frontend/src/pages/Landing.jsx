@@ -153,7 +153,7 @@ const faqs = [
   },
   {
     question: 'What happens if I exceed my plan limit?',
-    answer: 'Your popup continues working - we never interrupt your visitors. You\'ll get a notification to upgrade. On the Free plan, responses beyond 100/month won\'t be saved. Paid plans have grace periods.',
+    answer: 'Your popup continues working — we never interrupt your visitors. On the Free plan, you can collect up to 70 responses per month. After that, you\'ll need to upgrade to continue collecting responses.',
   },
   {
     question: 'Do I need coding skills?',
@@ -205,7 +205,7 @@ function PricingTable() {
   const [billingCycle, setBillingCycle] = useState('monthly')
 
   const isYearly = billingCycle === 'yearly'
-  const discount = 0.2 // 20% discount
+  const discount = 0.15 // 15% discount
 
   const plans = [
     {
@@ -214,7 +214,7 @@ function PricingTable() {
       monthlyPrice: 0,
       yearlyPrice: 0,
       features: [
-        { text: '100 responses/month', included: true },
+        { text: '70 responses/month', included: true },
         { text: '3 questions', included: true },
         { text: 'Basic analytics', included: true },
         { text: '1 domain', included: true },
@@ -223,7 +223,6 @@ function PricingTable() {
         { text: 'Email support', included: true },
         { text: 'Design customization', included: false },
         { text: 'Custom CSS', included: false },
-        { text: 'API access', included: false },
       ],
       cta: 'Get Started Free',
       popular: false,
@@ -236,16 +235,13 @@ function PricingTable() {
       features: [
         { text: '2,000 responses/month', included: true },
         { text: 'Unlimited questions', included: true },
-        { text: 'Advanced analytics & charts', included: true },
-        { text: 'Unlimited domains', included: true },
+        { text: 'Analytics & charts', included: true },
+        { text: 'Up to 5 domains', included: true },
         { text: 'Exit-intent detection', included: true },
         { text: 'Advanced popup behavior controls', included: true },
         { text: 'Full design customization', included: true },
-        { text: 'Logo upload (CDN hosted)', included: true },
         { text: 'Custom CSS editor', included: true },
         { text: 'Priority email support', included: true },
-        { text: 'CSV export', included: true },
-        { text: 'API access', included: false },
       ],
     cta: 'Start Free Trial',
     popular: true,
@@ -263,12 +259,8 @@ function PricingTable() {
         { text: 'Exit-intent detection', included: true },
         { text: 'Advanced popup behavior controls', included: true },
         { text: 'Full design customization', included: true },
-        { text: 'Logo upload (CDN hosted)', included: true },
         { text: 'Custom CSS editor', included: true },
-        { text: 'Full API access', included: true },
-        { text: 'Webhook integrations', included: true },
-        { text: 'White-label branding', included: true },
-        { text: 'Dedicated support', included: true },
+        { text: 'Priority email support', included: true },
       ],
     cta: 'Contact Sales',
       popular: false,
@@ -340,7 +332,7 @@ function PricingTable() {
             Yearly
             {isYearly && (
               <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100">
-                Save 20%
+                Save 15%
               </span>
             )}
           </button>
@@ -545,9 +537,49 @@ export function Landing() {
 
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
-        <div className="absolute inset-0 bg-grid-slate-900/[0.04] dark:bg-grid-slate-100/[0.03]" />
-        <div className="absolute top-0 right-0 -mt-40 -mr-40 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 left-0 -mb-40 -ml-40 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl" />
+        {/* Premium graph paper background with soft fade */}
+        <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+          {/* Light mode grid */}
+          <div
+            className="absolute inset-0 opacity-60 dark:hidden"
+            style={{
+              backgroundImage:
+                'linear-gradient(to right, rgba(15,23,42,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,23,42,0.08) 1px, transparent 1px)',
+              backgroundSize: '28px 28px',
+              maskImage: 'radial-gradient(ellipse at center, black 40%, transparent 75%)',
+              WebkitMaskImage: 'radial-gradient(ellipse at center, black 40%, transparent 75%)',
+            }}
+          />
+          {/* Dark mode grid */}
+          <div
+            className="absolute inset-0 hidden dark:block opacity-35"
+            style={{
+              backgroundImage:
+                'linear-gradient(to right, rgba(255,255,255,0.10) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.10) 1px, transparent 1px)',
+              backgroundSize: '28px 28px',
+              maskImage: 'radial-gradient(ellipse at center, black 40%, transparent 75%)',
+              WebkitMaskImage: 'radial-gradient(ellipse at center, black 40%, transparent 75%)',
+            }}
+          />
+
+          {/* Soft gradient blobs for premium vibe */}
+          <div
+            className="absolute -top-40 -right-32 w-[780px] h-[780px] rounded-full blur-3xl opacity-60"
+            style={{
+              background:
+                'radial-gradient(closest-side, rgba(99,102,241,0.55), rgba(99,102,241,0.15), transparent)',
+              filter: 'saturate(120%)',
+            }}
+          />
+          <div
+            className="absolute -bottom-40 -left-40 w-[820px] h-[820px] rounded-full blur-3xl opacity-60"
+            style={{
+              background:
+                'radial-gradient(closest-side, rgba(59,130,246,0.5), rgba(59,130,246,0.12), transparent)',
+              filter: 'saturate(120%)',
+            }}
+          />
+        </div>
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-32">
           <motion.div

@@ -24,7 +24,7 @@ const supabaseDb = {
   async findUserById(userId) { // backward-compatible name
     const { data, error } = await supabase
       .from('profiles')
-      .select('id:user_id, api_key, site_key, allowed_domains')
+      .select('id:user_id, api_key, site_key, allowed_domains, plan_tier')
       .eq('user_id', userId)
       .single();
 
@@ -35,7 +35,7 @@ const supabaseDb = {
   async findUserByApiKey(apiKey) {
     const { data, error } = await supabase
       .from('profiles')
-      .select('id:user_id, allowed_domains')
+      .select('id:user_id, allowed_domains, plan_tier')
       .eq('api_key', apiKey)
       .single();
 
@@ -46,7 +46,7 @@ const supabaseDb = {
   async findUserBySiteKey(siteKey) {
     const { data, error } = await supabase
       .from('profiles')
-      .select('id:user_id, site_key, allowed_domains')
+      .select('id:user_id, site_key, allowed_domains, plan_tier')
       .eq('site_key', siteKey)
       .single();
 
@@ -90,7 +90,7 @@ const supabaseDb = {
   async getUserProfile(userId) {
     const { data, error } = await supabase
       .from('profiles')
-      .select('id:user_id, name, last_name, phone, country, address, company_name, occupation_title, site_key')
+      .select('id:user_id, name, last_name, phone, country, address, company_name, occupation_title, site_key, plan_tier')
       .eq('user_id', userId)
       .single();
 
@@ -181,6 +181,22 @@ const supabaseDb = {
     return data || [];
   },
 
+  async countFeedbackThisMonth(userId) {
+    const now = new Date();
+    const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1, 0, 0, 0));
+    const nextMonthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1, 0, 0, 0));
+
+    const { count, error } = await supabase
+      .from('feedback')
+      .select('*', { count: 'exact', head: true })
+      .eq('user_id', userId)
+      .gte('created_at', monthStart.toISOString())
+      .lt('created_at', nextMonthStart.toISOString());
+
+    if (error) throw error;
+    return count || 0;
+  },
+
   async createFeedback(userId, feedbackData) {
     const { data, error } = await supabase
       .from('feedback')
@@ -191,6 +207,27 @@ const supabaseDb = {
         selected_questions: feedbackData.selected_questions || []
       }])
       .select()
+      .single();
+
+    if (error) throw error;
+    return data;
+  },
+
+  // Support tickets
+  async createSupportTicket(userId, ticketData) {
+    const { data, error } = await supabase
+      .from('support_tickets')
+      .insert([
+        {
+          user_id: userId,
+          subject: ticketData.subject,
+          category: ticketData.category,
+          priority: ticketData.priority,
+          message: ticketData.message,
+          status: ticketData.status || 'open',
+        },
+      ])
+      .select('id, user_id, subject, category, priority, status, created_at')
       .single();
 
     if (error) throw error;
@@ -215,11 +252,29 @@ const supabaseDb = {
         close_button_enabled: false,
         close_button_behavior: 'simple',
         close_button_delay: 5,
-        show_on_every_page_load: true
+        show_on_every_page_load: true,
+        // Design defaults
+        primary_color: '#4F46E5',
+        background_color: '#ffffff',
+        text_color: '#111827',
+        button_color: '#4F46E5',
+        font_family: 'Inter',
+        popup_border_radius: 4,
+        custom_css: ''
       };
     }
     
-    return data;
+    // Ensure design fields have sensible defaults if null
+    return {
+      ...data,
+      primary_color: data.primary_color || '#4F46E5',
+      background_color: data.background_color || '#ffffff',
+      text_color: data.text_color || '#111827',
+      button_color: data.button_color || '#4F46E5',
+      font_family: data.font_family || 'Inter',
+      popup_border_radius: data.popup_border_radius ?? 4,
+      custom_css: data.custom_css || ''
+    };
   },
 
   async upsertSettings(userId, settingsData) {
@@ -239,6 +294,14 @@ const supabaseDb = {
       if (settingsData.close_button_behavior !== undefined) updateData.close_button_behavior = settingsData.close_button_behavior;
       if (settingsData.close_button_delay !== undefined) updateData.close_button_delay = settingsData.close_button_delay;
       if (settingsData.show_on_every_page_load !== undefined) updateData.show_on_every_page_load = settingsData.show_on_every_page_load;
+      // Design fields
+      if (settingsData.primary_color !== undefined) updateData.primary_color = settingsData.primary_color;
+      if (settingsData.background_color !== undefined) updateData.background_color = settingsData.background_color;
+      if (settingsData.text_color !== undefined) updateData.text_color = settingsData.text_color;
+      if (settingsData.button_color !== undefined) updateData.button_color = settingsData.button_color;
+      if (settingsData.font_family !== undefined) updateData.font_family = settingsData.font_family;
+      if (settingsData.popup_border_radius !== undefined) updateData.popup_border_radius = settingsData.popup_border_radius;
+      if (settingsData.custom_css !== undefined) updateData.custom_css = settingsData.custom_css;
 
       const { data, error } = await supabase
         .from('settings')
@@ -258,7 +321,15 @@ const supabaseDb = {
         close_button_enabled: settingsData.close_button_enabled || false,
         close_button_behavior: settingsData.close_button_behavior || 'simple',
         close_button_delay: settingsData.close_button_delay || 5,
-        show_on_every_page_load: settingsData.show_on_every_page_load !== false
+        show_on_every_page_load: settingsData.show_on_every_page_load !== false,
+        // Design fields
+        primary_color: settingsData.primary_color || '#4F46E5',
+        background_color: settingsData.background_color || '#ffffff',
+        text_color: settingsData.text_color || '#111827',
+        button_color: settingsData.button_color || '#4F46E5',
+        font_family: settingsData.font_family || 'Inter',
+        popup_border_radius: settingsData.popup_border_radius ?? 4,
+        custom_css: settingsData.custom_css || ''
       };
 
       const { data, error } = await supabase

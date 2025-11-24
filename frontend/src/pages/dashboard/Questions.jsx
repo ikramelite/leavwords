@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { motion } from 'framer-motion'
-import { Edit, HelpCircle, Plus, Trash2 } from 'lucide-react'
+import { Edit, HelpCircle, Plus, Trash2, Crown } from 'lucide-react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -21,7 +21,8 @@ import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
 import { useToast } from '@/hooks/use-toast'
-import { questions } from '@/lib/api'
+import { questions, usage as usageApi } from '@/lib/api'
+import { useQuery as useRQ } from '@tanstack/react-query'
 
 const questionSchema = z.object({
   question_text: z.string().min(5, 'Question must be at least 5 characters'),
@@ -33,6 +34,8 @@ export function Questions() {
   const queryClient = useQueryClient()
   const [dialogOpen, setDialogOpen] = useState(false)
   const [editingQuestion, setEditingQuestion] = useState(null)
+
+  const { data: usageData } = useRQ({ queryKey: ['usage'], queryFn: usageApi.get })
 
   const { data: questionsData = [], isLoading } = useQuery({
     queryKey: ['questions'],
@@ -157,10 +160,22 @@ export function Questions() {
             Manage multiple-choice feedback options
           </p>
         </div>
-        <Button onClick={() => handleOpenDialog()}>
-          <Plus className="h-4 w-4 mr-2" />
-          Add Question
-        </Button>
+        <div className="flex items-center gap-2">
+          {usageData && usageData.questions && usageData.questions.limit !== null && (questionsData?.length || 0) >= usageData.questions.limit && (
+            <Button
+              size="sm"
+              className="h-8 px-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white"
+              onClick={() => window.location.assign('/dashboard/pricing')}
+            >
+              <Crown className="h-4 w-4 mr-1" />
+              Upgrade
+            </Button>
+          )}
+          <Button onClick={() => handleOpenDialog()} disabled={usageData && usageData.questions && usageData.questions.limit !== null && (questionsData?.length || 0) >= usageData.questions.limit}>
+            <Plus className="h-4 w-4 mr-2" />
+            Add Question
+          </Button>
+        </div>
       </div>
 
       {/* Questions List */}
@@ -175,7 +190,7 @@ export function Questions() {
               <p className="text-muted-foreground text-center max-w-md mb-6">
                 Create your first feedback question to start collecting visitor insights
               </p>
-              <Button onClick={() => handleOpenDialog()}>
+              <Button onClick={() => handleOpenDialog()} disabled={usageData && usageData.questions && usageData.questions.limit !== null && (questionsData?.length || 0) >= usageData.questions.limit}>
                 <Plus className="h-4 w-4 mr-2" />
                 Add Your First Question
               </Button>

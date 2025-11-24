@@ -2,6 +2,7 @@ const express = require('express');
 const db = require('../dbConfig');
 
 const router = express.Router();
+const { getPlanLimits, normalizePlan } = require('../utils/plans');
 
 router.get('/', async (req, res) => {
   try {
@@ -21,6 +22,17 @@ router.post('/', async (req, res) => {
   }
 
   try {
+    // Enforce plan question limits before creating
+    const [existing, user] = await Promise.all([
+      db.listQuestions(req.user.id),
+      db.findUserById(req.user.id),
+    ]);
+    const planTier = normalizePlan(user?.plan_tier);
+    const limits = getPlanLimits(planTier);
+    if (Number.isFinite(limits.questions) && existing.length >= limits.questions) {
+      return res.status(402).json({ error: `Your plan allows up to ${limits.questions} questions. Please upgrade to add more.` });
+    }
+
     const question = await db.createQuestion(req.user.id, {
       question_text,
       placeholder_text,

@@ -16,8 +16,11 @@ const embedFrameRoutes = require('./routes/embed-frame');
 const publicQuestionsRoutes = require('./routes/public-questions');
 const publicSettingsRoutes = require('./routes/public-settings');
 const userProfileRoutes = require('./routes/user-profile');
+const usageRoutes = require('./routes/usage');
 const { requireAuth } = require('./middlewares/auth');
+const supportTicketsRoutes = require('./routes/support-tickets');
 const { feedbackIpLimiter, feedbackKeyLimiter } = require('./middlewares/rateLimiter');
+const billing = require('./routes/billing');
 
 const app = express();
 // No custom JWT secret required with Supabase Auth
@@ -82,6 +85,8 @@ app.use((req, res, next) => {
 
 // Preflight
 app.options('*', cors());
+// Webhook must be mounted with raw body BEFORE json parser
+app.post('/api/billing/webhook', express.raw({ type: 'application/json' }), billing.webhook);
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: false }));
 
@@ -107,6 +112,12 @@ app.use('/api/feedback', requireAuth, feedbackRoutes.protectedRouter);
 app.use('/api/questions', requireAuth, questionsRoutes);
 app.use('/api/apikey', requireAuth, apikeyRoutes);
 app.use('/api/domains', requireAuth, domainsRoutes);
+app.use('/api/usage', requireAuth, usageRoutes);
+app.use('/api/support-tickets', requireAuth, supportTicketsRoutes);
+app.use('/api/billing', requireAuth, billing.router);
+
+// Cron reconcile endpoint (no auth, guarded by header)
+app.post('/api/billing/cron-reconcile', billing.cronReconcile);
 
 // Health check
 app.get('/api/health', (req, res) => {

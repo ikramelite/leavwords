@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import {
   BarChart3,
@@ -16,7 +17,7 @@ import {
   Sun,
   User,
   X,
-  Zap,
+  Crown,
 } from 'lucide-react'
 
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
@@ -32,6 +33,7 @@ import {
 import { Separator } from '@/components/ui/separator'
 import { useAuthStore } from '@/store/auth-store'
 import { useTheme } from '@/contexts/ThemeContext'
+import { usage as usageApi } from '@/lib/api'
 
 const navigation = [
   { name: 'Analytics', href: '/dashboard', icon: BarChart3 },
@@ -48,6 +50,11 @@ export function DashboardLayout() {
   const { user, clearAuth } = useAuthStore()
   const { theme, toggleTheme } = useTheme()
   const navigate = useNavigate()
+
+  const { data: usageData } = useQuery({
+    queryKey: ['usage'],
+    queryFn: usageApi.get,
+  })
 
   const handleLogout = () => {
     clearAuth()
@@ -130,7 +137,7 @@ export function DashboardLayout() {
               }
               onClick={() => setSidebarOpen(false)}
             >
-              <Zap className="h-5 w-5" />
+              <Crown className="h-5 w-5" />
               <span>Upgrade Now</span>
             </NavLink>
           </div>
@@ -150,7 +157,24 @@ export function DashboardLayout() {
             <Menu className="h-5 w-5" />
           </Button>
 
+          {/* Usage badge */}
           <div className="flex-1" />
+          {usageData && (
+            <div className="hidden md:flex items-center gap-3 mr-2">
+              <div className={`px-3 py-1 rounded-full text-xs font-semibold border ${usageData.responses.limit && usageData.responses.used >= usageData.responses.limit ? 'border-red-300 text-red-700 bg-red-50 dark:bg-red-950/30' : 'border-green-300 text-green-700 bg-green-50 dark:bg-green-950/30'}`}>
+                {usageData.responses.limit ? (
+                  <span>{Math.max(0, usageData.responses.limit - (usageData.responses.used || 0))} response left</span>
+                ) : (
+                  <span>{usageData.responses.used} responses this month</span>
+                )}
+              </div>
+              {usageData.responses.limit && usageData.responses.used >= usageData.responses.limit && (
+                <Button size="sm" onClick={() => navigate('/dashboard/pricing')} className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
+                  Upgrade
+                </Button>
+              )}
+            </div>
+          )}
 
           <Button variant="ghost" size="icon" onClick={toggleTheme}>
             {theme === 'light' ? (

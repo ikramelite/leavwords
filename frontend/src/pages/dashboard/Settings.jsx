@@ -3,15 +3,17 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Key, Save, User as UserIcon, Mail, Phone, MapPin, Building, Briefcase, Lock } from 'lucide-react'
+import { Key, Save, User as UserIcon, Mail, Phone, MapPin, Building, Briefcase, Lock, Loader2, Send } from 'lucide-react'
 import * as Tabs from '@radix-ui/react-tabs'
+import { motion } from 'framer-motion'
 
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
 import { useToast } from '@/hooks/use-toast'
-import { apiKey as apiKeyApi, user as userApi } from '@/lib/api'
+import { apiKey as apiKeyApi, user as userApi, supportTickets as supportApi } from '@/lib/api'
 import { useAuthStore } from '@/store/auth-store'
 
 const profileSchema = z.object({
@@ -31,6 +33,13 @@ const passwordSchema = z.object({
 }).refine((data) => data.newPassword === data.confirmPassword, {
   message: "Passwords don't match",
   path: ['confirmPassword'],
+})
+
+const supportSchema = z.object({
+  subject: z.string().min(1, 'Subject is required'),
+  category: z.enum(['issue', 'billing', 'feature', 'other']),
+  priority: z.enum(['low', 'normal', 'high', 'urgent']),
+  message: z.string().min(1, 'Message is required'),
 })
 
 export function Settings() {
@@ -71,6 +80,23 @@ export function Settings() {
       currentPassword: '',
       newPassword: '',
       confirmPassword: '',
+    },
+  })
+
+  // Help Center form
+  const helpForm = useForm({
+    resolver: zodResolver(supportSchema),
+    defaultValues: { subject: '', category: 'issue', priority: 'normal', message: '' },
+  })
+
+  const createTicketMutation = useMutation({
+    mutationFn: (values) => supportApi.create(values),
+    onSuccess: () => {
+      helpForm.reset({ subject: '', category: 'issue', priority: 'normal', message: '' })
+      toast({ title: 'Ticket submitted', description: 'We will get back to you soon.' })
+    },
+    onError: (error) => {
+      toast({ title: 'Submission failed', description: error.message, variant: 'destructive' })
     },
   })
 
@@ -167,6 +193,9 @@ export function Settings() {
           </Tabs.Trigger>
           <Tabs.Trigger value="api" className="px-4 py-2 text-sm font-medium data-[state=active]:border-b-2 data-[state=active]:border-primary">
             API Key
+          </Tabs.Trigger>
+          <Tabs.Trigger value="help" className="px-4 py-2 text-sm font-medium data-[state=active]:border-b-2 data-[state=active]:border-primary">
+            Help Center
           </Tabs.Trigger>
         </Tabs.List>
 
@@ -612,6 +641,77 @@ export function Settings() {
               </Button>
             </CardContent>
           </Card>
+        </Tabs.Content>
+
+        <Tabs.Content value="help" className="pt-6">
+          <motion.div initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
+            <Card>
+              <CardHeader>
+                <CardTitle>Help Center</CardTitle>
+                <CardDescription>Submit an issue or question to our support team.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <form onSubmit={helpForm.handleSubmit((values) => createTicketMutation.mutate(values))} className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="subject">Subject</Label>
+                      <Input id="subject" placeholder="Short summary" {...helpForm.register('subject')} />
+                      {helpForm.formState.errors.subject && (
+                        <p className="text-sm text-destructive">{helpForm.formState.errors.subject.message}</p>
+                      )}
+                    </div>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="category">Category</Label>
+                        <select
+                          id="category"
+                          className="w-full h-10 rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          {...helpForm.register('category')}
+                        >
+                          <option value="issue">Issue</option>
+                          <option value="billing">Billing</option>
+                          <option value="feature">Feature</option>
+                          <option value="other">Other</option>
+                        </select>
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="priority">Priority</Label>
+                        <select
+                          id="priority"
+                          className="w-full h-10 rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          {...helpForm.register('priority')}
+                        >
+                          <option value="low">Low</option>
+                          <option value="normal">Normal</option>
+                          <option value="high">High</option>
+                          <option value="urgent">Urgent</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="message">Message</Label>
+                    <Textarea id="message" rows={6} placeholder="Describe the issue or request in detail" {...helpForm.register('message')} />
+                    {helpForm.formState.errors.message && (
+                      <p className="text-sm text-destructive">{helpForm.formState.errors.message.message}</p>
+                    )}
+                  </div>
+
+                <div className="flex justify-end">
+                  <Button type="submit" disabled={createTicketMutation.isPending}>
+                    {createTicketMutation.isPending ? (
+                      <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                    ) : (
+                      <Send className="h-4 w-4 mr-2" />
+                    )}
+                    Submit Ticket
+                  </Button>
+                </div>
+                </form>
+              </CardContent>
+            </Card>
+          </motion.div>
         </Tabs.Content>
       </Tabs.Root>
     </div>

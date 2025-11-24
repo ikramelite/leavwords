@@ -3,6 +3,7 @@ const db = require('../dbConfig');
 const { validateFeedback } = require('../utils/validators');
 
 const protectedRouter = express.Router();
+const { getPlanLimits, normalizePlan } = require('../utils/plans');
 
 protectedRouter.get('/', async (req, res) => {
   try {
@@ -72,6 +73,16 @@ async function handlePublicSubmission(req, res) {
     
     if (!user) {
       return res.status(401).json({ error: 'Invalid key' });
+    }
+
+    // Enforce monthly response limits by plan tier
+    const planTier = normalizePlan(user.plan_tier);
+    const limits = getPlanLimits(planTier);
+    if (Number.isFinite(limits.responsesMonthly)) {
+      const usedThisMonth = await db.countFeedbackThisMonth(user.id);
+      if (usedThisMonth >= limits.responsesMonthly) {
+        return res.status(402).json({ error: 'Monthly response limit reached for your plan. Please upgrade to continue collecting responses.' });
+      }
     }
 
   // Validate domain if allowed_domains is set (skip in non-production or when DOMAIN_CHECK_OFF=true)

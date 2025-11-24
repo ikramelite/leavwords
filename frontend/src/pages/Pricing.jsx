@@ -5,13 +5,14 @@ import { Check, X, Zap, ArrowRight } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { billing } from '@/lib/api'
 
 export function Pricing() {
   const [billingCycle, setBillingCycle] = useState('monthly')
   const navigate = useNavigate()
 
   const isYearly = billingCycle === 'yearly'
-  const discount = 0.2 // 20% discount
+  const discount = 0.15 // 15% discount
 
   const plans = [
     {
@@ -20,7 +21,7 @@ export function Pricing() {
       monthlyPrice: 0,
       yearlyPrice: 0,
       features: [
-        { text: '100 responses/month', included: true },
+        { text: '70 responses/month', included: true },
         { text: '3 questions', included: true },
         { text: 'Basic analytics', included: true },
         { text: '1 domain', included: true },
@@ -29,7 +30,6 @@ export function Pricing() {
         { text: 'Email support', included: true },
         { text: 'Design customization', included: false },
         { text: 'Custom CSS', included: false },
-        { text: 'API access', included: false },
       ],
       cta: 'Current Plan',
       popular: false,
@@ -43,16 +43,13 @@ export function Pricing() {
       features: [
         { text: '2,000 responses/month', included: true },
         { text: 'Unlimited questions', included: true },
-        { text: 'Advanced analytics & charts', included: true },
-        { text: 'Unlimited domains', included: true },
+        { text: 'Analytics & charts', included: true },
+        { text: 'Up to 5 domains', included: true },
         { text: 'Exit-intent detection', included: true },
         { text: 'Advanced popup behavior controls', included: true },
         { text: 'Full design customization', included: true },
-        { text: 'Logo upload (CDN hosted)', included: true },
         { text: 'Custom CSS editor', included: true },
         { text: 'Priority email support', included: true },
-        { text: 'CSV export', included: true },
-        { text: 'API access', included: false },
       ],
       cta: 'Upgrade to Standard',
       popular: true,
@@ -70,12 +67,8 @@ export function Pricing() {
         { text: 'Exit-intent detection', included: true },
         { text: 'Advanced popup behavior controls', included: true },
         { text: 'Full design customization', included: true },
-        { text: 'Logo upload (CDN hosted)', included: true },
         { text: 'Custom CSS editor', included: true },
-        { text: 'Full API access', included: true },
-        { text: 'Webhook integrations', included: true },
-        { text: 'White-label branding', included: true },
-        { text: 'Dedicated support', included: true },
+        { text: 'Priority email support', included: true },
       ],
       cta: 'Upgrade to Business',
       popular: false,
@@ -96,15 +89,19 @@ export function Pricing() {
     return `Save $${savings.toFixed(0)}/year`
   }
 
-  const handleCTA = (plan) => {
+  const handleCTA = async (plan) => {
     if (plan.currentPlan) {
       return
     }
-    if (plan.name === 'Business') {
-      window.location.href = 'mailto:sales@feedback-flow.com?subject=Business Plan Inquiry'
-    } else {
-      // Handle upgrade logic here
-      alert(`Upgrading to ${plan.name} plan - Payment integration coming soon!`)
+    const selectedPlan = plan.name.toLowerCase() // 'standard' | 'business'
+    const interval = isYearly ? 'yearly' : 'monthly'
+    try {
+      const { url } = await billing.createCheckout({ plan: selectedPlan, interval })
+      if (url) {
+        window.location.href = url
+      }
+    } catch (_) {
+      // noop: optionally handle error UI
     }
   }
 
@@ -152,7 +149,7 @@ export function Pricing() {
             Yearly
             {isYearly && (
               <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100">
-                Save 20%
+                Save 15%
               </span>
             )}
           </button>

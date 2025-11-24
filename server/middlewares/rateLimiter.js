@@ -16,8 +16,17 @@ const feedbackKeyLimiter = rateLimit({
   legacyHeaders: false,
 });
 
+const checkoutLimiter = rateLimit({
+  windowMs: parseInt(process.env.CHECKOUT_RATE_LIMIT_WINDOW || (5 * 60 * 1000), 10), // 5 minutes
+  max: parseInt(process.env.CHECKOUT_RATE_LIMIT_MAX || '10', 10), // 10 requests per window
+  keyGenerator: (req) => (req.user?.id ? `user:${req.user.id}` : `ip:${req.ip}`),
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
 module.exports = {
   feedbackIpLimiter,
   feedbackKeyLimiter,
+  checkoutLimiter,
 };
 

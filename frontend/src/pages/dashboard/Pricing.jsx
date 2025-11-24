@@ -1,26 +1,37 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import { useQuery } from '@tanstack/react-query'
 import { Check, X, Zap, ArrowRight } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { billing, usage as usageApi } from '@/lib/api'
+import { useAuthStore } from '@/store/auth-store'
 
 export function Pricing() {
   const [billingCycle, setBillingCycle] = useState('monthly')
   const navigate = useNavigate()
+  const { user } = useAuthStore()
+  const { data: usageData } = useQuery({
+    queryKey: ['usage'],
+    queryFn: usageApi.get,
+  })
 
   const isYearly = billingCycle === 'yearly'
-  const discount = 0.2 // 20% discount
+  const discount = 0.15 // 15% discount
+  const normalizedProfilePlan = user?.plan_tier ? user.plan_tier.toLowerCase() : null
+  const currentPlan = usageData?.plan || normalizedProfilePlan || 'free'
 
   const plans = [
     {
+      tier: 'free',
       name: 'Free',
       description: 'Perfect for trying out Feedback-Flow',
       monthlyPrice: 0,
       yearlyPrice: 0,
       features: [
-        { text: '100 responses/month', included: true },
+        { text: '70 responses/month', included: true },
         { text: '3 questions', included: true },
         { text: 'Basic analytics', included: true },
         { text: '1 domain', included: true },
@@ -29,13 +40,12 @@ export function Pricing() {
         { text: 'Email support', included: true },
         { text: 'Design customization', included: false },
         { text: 'Custom CSS', included: false },
-        { text: 'API access', included: false },
       ],
-      cta: 'Current Plan',
+      cta: 'Switch to Free',
       popular: false,
-      currentPlan: true,
     },
     {
+      tier: 'standard',
       name: 'Standard',
       description: 'Best for growing businesses',
       monthlyPrice: 19.5,
@@ -43,21 +53,19 @@ export function Pricing() {
       features: [
         { text: '2,000 responses/month', included: true },
         { text: 'Unlimited questions', included: true },
-        { text: 'Advanced analytics & charts', included: true },
-        { text: 'Unlimited domains', included: true },
+        { text: 'Analytics & charts', included: true },
+        { text: 'Up to 5 domains', included: true },
         { text: 'Exit-intent detection', included: true },
         { text: 'Advanced popup behavior controls', included: true },
         { text: 'Full design customization', included: true },
-        { text: 'Logo upload (CDN hosted)', included: true },
         { text: 'Custom CSS editor', included: true },
         { text: 'Priority email support', included: true },
-        { text: 'CSV export', included: true },
-        { text: 'API access', included: false },
       ],
       cta: 'Upgrade to Standard',
       popular: true,
     },
     {
+      tier: 'business',
       name: 'Business',
       description: 'For enterprises and high-volume sites',
       monthlyPrice: 29.5,
@@ -70,12 +78,8 @@ export function Pricing() {
         { text: 'Exit-intent detection', included: true },
         { text: 'Advanced popup behavior controls', included: true },
         { text: 'Full design customization', included: true },
-        { text: 'Logo upload (CDN hosted)', included: true },
         { text: 'Custom CSS editor', included: true },
-        { text: 'Full API access', included: true },
-        { text: 'Webhook integrations', included: true },
-        { text: 'White-label branding', included: true },
-        { text: 'Dedicated support', included: true },
+        { text: 'Priority email support', included: true },
       ],
       cta: 'Upgrade to Business',
       popular: false,
@@ -96,15 +100,19 @@ export function Pricing() {
     return `Save $${savings.toFixed(0)}/year`
   }
 
-  const handleCTA = (plan) => {
-    if (plan.currentPlan) {
+  const handleCTA = async (plan) => {
+    if (plan.tier === 'free' || plan.tier === currentPlan) {
       return
     }
-    if (plan.name === 'Business') {
-      window.location.href = 'mailto:sales@feedback-flow.com?subject=Business Plan Inquiry'
-    } else {
-      // Handle upgrade logic here
-      alert(`Upgrading to ${plan.name} plan - Payment integration coming soon!`)
+    const selectedPlan = plan.tier // 'standard' | 'business'
+    const interval = isYearly ? 'yearly' : 'monthly'
+    try {
+      const { url } = await billing.createCheckout({ plan: selectedPlan, interval })
+      if (url) {
+        window.location.href = url
+      }
+    } catch (_) {
+      // noop: optionally handle error UI
     }
   }
 
@@ -152,7 +160,7 @@ export function Pricing() {
             Yearly
             {isYearly && (
               <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100">
-                Save 20%
+                Save 15%
               </span>
             )}
           </button>
@@ -231,15 +239,22 @@ export function Pricing() {
                     </li>
                   ))}
                 </ul>
+                {plan.tier === currentPlan && (
+                  <div className="mb-3 text-sm font-medium text-green-600 dark:text-green-400">
+                    Current plan
+                  </div>
+                )}
                 <Button
                   onClick={() => handleCTA(plan)}
                   className="w-full"
-                  variant={plan.currentPlan ? 'outline' : plan.popular ? 'default' : 'outline'}
+                  variant={plan.tier === currentPlan ? 'outline' : plan.popular ? 'default' : 'outline'}
                   size="lg"
-                  disabled={plan.currentPlan}
+                  disabled={plan.tier === currentPlan || plan.tier === 'free'}
                 >
-                  {plan.cta}
-                  {!plan.currentPlan && <ArrowRight className="ml-2 h-4 w-4" />}
+                  {plan.tier === currentPlan ? 'Current Plan' : plan.cta}
+                  {plan.tier !== currentPlan && plan.tier !== 'free' && (
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  )}
                 </Button>
               </CardContent>
             </Card>
@@ -306,21 +321,6 @@ export function Pricing() {
         </div>
       </motion.div>
 
-      {/* CTA Section */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.8 }}
-        className="text-center pt-8 md:pt-12 border-t px-4 md:px-6 lg:px-0 max-w-6xl mx-auto"
-      >
-        <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4">Need help choosing?</h2>
-        <p className="text-muted-foreground mb-4 md:mb-6 text-sm md:text-base">
-          Our team is here to help you select the right plan for your needs.
-        </p>
-        <Button size="lg" variant="outline" asChild>
-          <a href="mailto:support@feedback-flow.com">Contact Sales</a>
-        </Button>
-      </motion.div>
     </div>
   )
 }

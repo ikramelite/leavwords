@@ -7,7 +7,8 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { useToast } from '@/hooks/use-toast'
-import { domains } from '@/lib/api'
+import { domains, usage as usageApi } from '@/lib/api'
+import { useQuery as useRQ } from '@tanstack/react-query'
 
 export function Domains() {
   const { toast } = useToast()
@@ -15,6 +16,8 @@ export function Domains() {
   const [newDomain, setNewDomain] = useState('')
   const [domainList, setDomainList] = useState([])
   const [hasChanges, setHasChanges] = useState(false)
+
+  const { data: usageData } = useRQ({ queryKey: ['usage'], queryFn: usageApi.get })
 
   const { data: domainsData, isLoading } = useQuery({
     queryKey: ['domains'],
@@ -42,6 +45,10 @@ export function Domains() {
   })
 
   const handleAddDomain = () => {
+    if (usageData && usageData.domains && usageData.domains.limit !== null && domainList.length >= usageData.domains.limit) {
+      toast({ title: 'Limit reached', description: `Your plan allows up to ${usageData.domains.limit} domains. Upgrade to add more.`, variant: 'destructive' })
+      return
+    }
     const domain = newDomain.trim().toLowerCase()
     
     if (!domain) {
@@ -102,6 +109,11 @@ export function Domains() {
             Control which domains can use your embed script
           </p>
         </div>
+        {usageData && usageData.domains && usageData.domains.limit !== null && (
+          <div className="text-sm text-muted-foreground">
+            {domainList.length}/{usageData.domains.limit} used
+          </div>
+        )}
         {hasChanges && (
           <div className="flex gap-2">
             <Button variant="outline" onClick={handleDiscard}>
