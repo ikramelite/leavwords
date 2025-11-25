@@ -16,6 +16,9 @@ import { ForgotPassword } from '@/pages/ForgotPassword'
 import { ResetPassword } from '@/pages/ResetPassword'
 import { VerifyEmail } from '@/pages/VerifyEmail'
 import { Pricing } from '@/pages/Pricing'
+import { PrivacyPolicy } from '@/pages/PrivacyPolicy'
+import { TermsAndConditions } from '@/pages/TermsAndConditions'
+import { RefundPolicy } from '@/pages/RefundPolicy'
 import { Analytics } from '@/pages/dashboard/Analytics'
 import { Feedback } from '@/pages/dashboard/Feedback'
 import { Questions } from '@/pages/dashboard/Questions'
@@ -50,6 +53,9 @@ function App() {
             <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/pricing" element={<Pricing />} />
             <Route path="/verify-email" element={<VerifyEmail />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+            <Route path="/refund-policy" element={<RefundPolicy />} />
 
             {/* Protected dashboard routes */}
             <Route

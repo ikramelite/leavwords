@@ -1274,15 +1274,15 @@ export function Landing() {
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             {/* Left Side - Links */}
             <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-              <a href="#" className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors whitespace-nowrap">
+              <Link to="/privacy-policy" className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors whitespace-nowrap">
                 Privacy & Policy
-              </a>
-              <a href="#" className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors whitespace-nowrap">
+              </Link>
+              <Link to="/terms-and-conditions" className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors whitespace-nowrap">
                 Terms & Conditions
-              </a>
-              <a href="#" className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors whitespace-nowrap">
+              </Link>
+              <Link to="/refund-policy" className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors whitespace-nowrap">
                 Refund Policy
-              </a>
+              </Link>
             </div>
 
             {/* Center - Copyright */}
