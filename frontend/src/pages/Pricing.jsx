@@ -6,6 +6,7 @@ import { Check, X, Zap, ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { billing } from '@/lib/api'
+import { BASE_PLANS, getDisplayPrice, getYearlySavings } from '@/lib/plans'
 
 export function Pricing() {
   const [billingCycle, setBillingCycle] = useState('monthly')
@@ -14,80 +15,17 @@ export function Pricing() {
   const isYearly = billingCycle === 'yearly'
   const discount = 0.15 // 15% discount
 
-  const plans = [
-    {
-      name: 'Free',
-      description: 'Perfect for trying out Feedback-Flow',
-      monthlyPrice: 0,
-      yearlyPrice: 0,
-      features: [
-        { text: '70 responses/month', included: true },
-        { text: '3 questions', included: true },
-        { text: 'Basic analytics', included: true },
-        { text: '1 domain', included: true },
-        { text: 'Exit-intent detection', included: true },
-        { text: 'Basic popup behavior', included: true },
-        { text: 'Email support', included: true },
-        { text: 'Design customization', included: false },
-        { text: 'Custom CSS', included: false },
-      ],
-      cta: 'Current Plan',
-      popular: false,
-      currentPlan: true,
-    },
-    {
-      name: 'Standard',
-      description: 'Best for growing businesses',
-      monthlyPrice: 19.5,
-      yearlyPrice: 19.5 * 12 * (1 - discount),
-      features: [
-        { text: '2,000 responses/month', included: true },
-        { text: 'Unlimited questions', included: true },
-        { text: 'Analytics & charts', included: true },
-        { text: 'Up to 5 domains', included: true },
-        { text: 'Exit-intent detection', included: true },
-        { text: 'Advanced popup behavior controls', included: true },
-        { text: 'Full design customization', included: true },
-        { text: 'Custom CSS editor', included: true },
-        { text: 'Priority email support', included: true },
-      ],
-      cta: 'Upgrade to Standard',
-      popular: true,
-    },
-    {
-      name: 'Business',
-      description: 'For enterprises and high-volume sites',
-      monthlyPrice: 29.5,
-      yearlyPrice: 29.5 * 12 * (1 - discount),
-      features: [
-        { text: 'Unlimited responses', included: true },
-        { text: 'Unlimited questions', included: true },
-        { text: 'Advanced analytics & charts', included: true },
-        { text: 'Unlimited domains', included: true },
-        { text: 'Exit-intent detection', included: true },
-        { text: 'Advanced popup behavior controls', included: true },
-        { text: 'Full design customization', included: true },
-        { text: 'Custom CSS editor', included: true },
-        { text: 'Priority email support', included: true },
-      ],
-      cta: 'Upgrade to Business',
-      popular: false,
-    },
-  ]
-
-  const getPrice = (plan) => {
-    if (plan.monthlyPrice === 0) return '$0'
-    const price = isYearly ? plan.yearlyPrice / 12 : plan.monthlyPrice
-    return `$${price.toFixed(2)}`
-  }
-
-  const getSavings = (plan) => {
-    if (plan.monthlyPrice === 0 || !isYearly) return null
-    const monthlyCost = plan.monthlyPrice * 12
-    const yearlyCost = plan.yearlyPrice
-    const savings = monthlyCost - yearlyCost
-    return `Save $${savings.toFixed(0)}/year`
-  }
+  // Map shared base plan config into view-specific props (CTA, popularity, currentPlan).
+  const plans = BASE_PLANS.map((plan) => {
+    if (plan.tier === 'free') {
+      return { ...plan, cta: 'Current Plan', popular: false, currentPlan: true }
+    }
+    if (plan.tier === 'standard') {
+      return { ...plan, cta: 'Upgrade to Standard', popular: true, currentPlan: false }
+    }
+    // business tier
+    return { ...plan, cta: 'Upgrade to Business', popular: false, currentPlan: false }
+  })
 
   const handleCTA = async (plan) => {
     if (plan.currentPlan) {
@@ -189,7 +127,7 @@ export function Pricing() {
                 <div className="space-y-1">
                   <div className="flex items-baseline justify-center gap-1">
                     <span className="text-4xl md:text-5xl font-bold tracking-tight">
-                      {getPrice(plan)}
+                      {getDisplayPrice(plan, { isYearly, discount })}
                     </span>
                     {plan.monthlyPrice > 0 && (
                       <span className="text-sm md:text-base text-muted-foreground">/month</span>
@@ -197,12 +135,13 @@ export function Pricing() {
                   </div>
                   {isYearly && plan.monthlyPrice > 0 && (
                     <p className="text-sm text-green-600 dark:text-green-400 font-medium">
-                      {getSavings(plan)}
+                      {getYearlySavings(plan, { discount })}
                     </p>
                   )}
                   {isYearly && plan.monthlyPrice > 0 && (
                     <p className="text-xs text-muted-foreground">
-                      Billed ${plan.yearlyPrice.toFixed(2)} annually
+                      {/* For display we recompute yearly from monthly to keep a single source of truth */}
+                      Billed ${(plan.monthlyPrice * 12 * (1 - (isYearly ? discount : 0))).toFixed(2)} annually
                     </p>
                   )}
                 </div>

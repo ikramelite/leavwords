@@ -112,3 +112,41 @@ html {
   animation: slide-in-from-bottom 0.3s ease-out;
 }
 
+@keyframes testimonial-marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes testimonial-marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.testimonial-track {
+  animation: testimonial-marquee-left 30s linear infinite;
+  will-change: transform;
+}
+
+.testimonial-track--reverse {
+  animation-name: testimonial-marquee-right;
+}
+
+.testimonial-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-track,
+  .testimonial-track--reverse {
+    animation-play-state: paused;
+  }
+}
+

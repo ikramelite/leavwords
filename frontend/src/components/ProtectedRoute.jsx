@@ -5,7 +5,7 @@ import { supabase } from '@/lib/supabase'
 import { user as userApi, billing as billingApi } from '@/lib/api'
 
 export function ProtectedRoute({ children }) {
-  const { isAuthenticated, setAuth, clearAuth, user, updateUser } = useAuthStore()
+  const { isAuthenticated, setAuth, clearAuth, user, updateUser, expiresAt } = useAuthStore()
 
   useEffect(() => {
     const bootstrap = async () => {
@@ -43,6 +43,26 @@ export function ProtectedRoute({ children }) {
       bootstrap()
     }
   }, [isAuthenticated, user?.site_key, setAuth, clearAuth, updateUser])
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      return
+    }
+    if (!expiresAt) {
+      clearAuth()
+      return
+    }
+    const remainingTime = expiresAt - Date.now()
+    if (remainingTime <= 0) {
+      clearAuth()
+      return
+    }
+    const timeoutId = setTimeout(() => {
+      clearAuth()
+    }, remainingTime)
+
+    return () => clearTimeout(timeoutId)
+  }, [isAuthenticated, expiresAt, clearAuth])
 
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />

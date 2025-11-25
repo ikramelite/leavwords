@@ -29,6 +29,17 @@ export function Analytics() {
     queryFn: feedback.list,
   })
 
+  // Defensive helper so a single malformed page_url can't crash the whole page.
+  // If URL parsing fails, we fall back to the raw string or a generic label.
+  const getSafePathname = (urlString) => {
+    try {
+      const u = new URL(urlString)
+      return u.pathname || urlString || 'Unknown'
+    } catch {
+      return urlString || 'Unknown'
+    }
+  }
+
   // Calculate stats
   const totalResponses = feedbackData.length
   const last7Days = feedbackData.filter(
@@ -49,7 +60,7 @@ export function Analytics() {
 
   // Group by page URL
   const responsesByPage = feedbackData.reduce((acc, item) => {
-    const url = new URL(item.page_url).pathname
+    const url = getSafePathname(item.page_url)
     acc[url] = (acc[url] || 0) + 1
     return acc
   }, {})

@@ -137,7 +137,7 @@ export function Domains() {
                 No domains whitelisted
               </p>
               <p className="text-sm text-yellow-700 dark:text-yellow-300 mt-1">
-                When no domains are configured, your embed script will work on any domain. Add domains below to restrict usage.
+                In production, an empty whitelist means no domains are allowed to load your embed script. Add domains below to explicitly allow where your popup can run.
               </p>
             </div>
           </CardContent>

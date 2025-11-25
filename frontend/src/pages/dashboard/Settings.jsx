@@ -3,7 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Key, Save, User as UserIcon, Mail, Phone, MapPin, Building, Briefcase, Lock, Loader2, Send } from 'lucide-react'
+import { Key, Save, User as UserIcon, Mail, Phone, MapPin, Building, Briefcase, Loader2, Send } from 'lucide-react'
 import * as Tabs from '@radix-ui/react-tabs'
 import { motion } from 'framer-motion'
 
@@ -24,15 +24,6 @@ const profileSchema = z.object({
   address: z.string().optional(),
   company_name: z.string().optional(),
   occupation_title: z.string().optional(),
-})
-
-const passwordSchema = z.object({
-  currentPassword: z.string().min(6, 'Current password must be at least 6 characters'),
-  newPassword: z.string().min(6, 'New password must be at least 6 characters'),
-  confirmPassword: z.string().min(6, 'Confirm password must be at least 6 characters'),
-}).refine((data) => data.newPassword === data.confirmPassword, {
-  message: "Passwords don't match",
-  path: ['confirmPassword'],
 })
 
 const supportSchema = z.object({
@@ -70,16 +61,6 @@ export function Settings() {
       address: '',
       company_name: '',
       occupation_title: '',
-    },
-  })
-
-  // Password form
-  const passwordForm = useForm({
-    resolver: zodResolver(passwordSchema),
-    defaultValues: {
-      currentPassword: '',
-      newPassword: '',
-      confirmPassword: '',
     },
   })
 
@@ -127,18 +108,6 @@ export function Settings() {
     },
   })
 
-  // Password mutation
-  const changePasswordMutation = useMutation({
-    mutationFn: userApi.changePassword,
-    onSuccess: () => {
-      toast({ title: 'Password changed successfully' })
-      passwordForm.reset()
-    },
-    onError: (error) => {
-      toast({ title: 'Failed to change password', description: error.message, variant: 'destructive' })
-    },
-  })
-
   const regenerateApiKeyMutation = useMutation({
     mutationFn: apiKeyApi.regenerate,
     onSuccess: () => {
@@ -155,13 +124,6 @@ export function Settings() {
 
   const onProfileSubmit = (data) => {
     updateProfileMutation.mutate(data)
-  }
-
-  const onPasswordSubmit = (data) => {
-    changePasswordMutation.mutate({
-      currentPassword: data.currentPassword,
-      newPassword: data.newPassword,
-    })
   }
 
   if (isLoading) {
@@ -528,80 +490,6 @@ export function Settings() {
                     Save Changes
                   </Button>
                 </div>
-              </form>
-            </CardContent>
-          </Card>
-
-          {/* Change Password */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-xl">02 - Change Password</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <form onSubmit={passwordForm.handleSubmit(onPasswordSubmit)} className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="currentPassword">Current Password</Label>
-                    <div className="relative">
-                      <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input
-                        id="currentPassword"
-                        type="password"
-                        className="pl-10"
-                        placeholder="******"
-                        {...passwordForm.register('currentPassword')}
-                      />
-                    </div>
-                    {passwordForm.formState.errors.currentPassword && (
-                      <p className="text-sm text-destructive">{passwordForm.formState.errors.currentPassword.message}</p>
-                    )}
-              </div>
-              <div className="space-y-2">
-                    <Label htmlFor="newPassword">New Password</Label>
-                    <div className="relative">
-                      <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input
-                        id="newPassword"
-                        type="password"
-                        className="pl-10"
-                        placeholder="******"
-                        {...passwordForm.register('newPassword')}
-                      />
-                    </div>
-                    {passwordForm.formState.errors.newPassword && (
-                      <p className="text-sm text-destructive">{passwordForm.formState.errors.newPassword.message}</p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="confirmPassword">Confirm Password</Label>
-                    <div className="relative">
-                      <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input
-                        id="confirmPassword"
-                        type="password"
-                        className="pl-10"
-                        placeholder="******"
-                        {...passwordForm.register('confirmPassword')}
-                      />
-                    </div>
-                    {passwordForm.formState.errors.confirmPassword && (
-                      <p className="text-sm text-destructive">{passwordForm.formState.errors.confirmPassword.message}</p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="flex justify-end">
-                  <Button
-                    type="submit"
-                    disabled={changePasswordMutation.isPending}
-                  >
-                    <Key className="h-4 w-4 mr-2" />
-                    Change Password
-                  </Button>
-              </div>
               </form>
             </CardContent>
           </Card>

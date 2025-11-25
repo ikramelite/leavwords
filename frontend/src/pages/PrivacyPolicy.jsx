@@ -53,8 +53,8 @@ In case of business transfers, you will be notified before your data is subject 
       content: `We implement industry-standard security measures:
 
 • SSL/TLS encryption for all data transmission
-• Bcrypt password hashing with 12 salt rounds
-• JWT authentication with secure token management
+• Authentication and password hashing managed by Supabase using industry-standard practices
+• Token-based authentication with secure session management
 • Domain whitelisting and unique site keys
 • Rate limiting and security headers
 • Row-level database security policies

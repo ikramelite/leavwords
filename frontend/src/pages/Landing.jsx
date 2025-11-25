@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import {
   ArrowRight,
+  ArrowUp,
   CheckCircle2,
   Code2,
   Lock,
@@ -39,6 +40,7 @@ import {
 
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { BASE_PLANS, getDisplayPrice, getYearlySavings } from '@/lib/plans'
 
 const stats = [
   { value: '2.5M+', label: 'Feedbacks Captured' },
@@ -136,7 +138,38 @@ const testimonials = [
     content: 'Installation took literally 60 seconds. The exit-intent detection is spot-on. We\'re seeing 3x more feedback than our old surveys.',
     rating: 5,
   },
+  {
+    name: 'David Park',
+    role: 'Growth Lead, FunnelFox',
+    image: '🧑‍🚀',
+    content: 'Feedback-Flow surfaces the exact blockers in our funnel. We ship improvements weekly with conviction now.',
+    rating: 5,
+  },
+  {
+    name: 'Elena Rossi',
+    role: 'CX Director, NovaRetail',
+    image: '👩‍💼',
+    content: 'The new insights dashboard is gold. Our support team knows the top friction points before tickets even arrive.',
+    rating: 5,
+  },
+  {
+    name: 'Noah Williams',
+    role: 'Founder, LaunchLab',
+    image: '🧑‍💼',
+    content: 'Clients can\'t believe this is an off-the-shelf tool. The white-label options make it feel like a bespoke build.',
+    rating: 5,
+  },
 ]
+
+const chunkTestimonials = (items, chunkSize) => {
+  const chunks = []
+  for (let i = 0; i < items.length; i += chunkSize) {
+    chunks.push(items.slice(i, i + chunkSize))
+  }
+  return chunks
+}
+
+const testimonialRows = chunkTestimonials(testimonials, 3).slice(0, 2)
 
 const faqs = [
   {
@@ -207,79 +240,16 @@ function PricingTable() {
   const isYearly = billingCycle === 'yearly'
   const discount = 0.15 // 15% discount
 
-  const plans = [
-    {
-      name: 'Free',
-      description: 'Perfect for trying out Feedback-Flow',
-      monthlyPrice: 0,
-      yearlyPrice: 0,
-      features: [
-        { text: '70 responses/month', included: true },
-        { text: '3 questions', included: true },
-        { text: 'Basic analytics', included: true },
-        { text: '1 domain', included: true },
-        { text: 'Exit-intent detection', included: true },
-        { text: 'Basic popup behavior', included: true },
-        { text: 'Email support', included: true },
-        { text: 'Design customization', included: false },
-        { text: 'Custom CSS', included: false },
-      ],
-      cta: 'Get Started Free',
-      popular: false,
-    },
-    {
-      name: 'Standard',
-      description: 'Best for growing businesses',
-      monthlyPrice: 19.5,
-      yearlyPrice: 19.5 * 12 * (1 - discount),
-      features: [
-        { text: '2,000 responses/month', included: true },
-        { text: 'Unlimited questions', included: true },
-        { text: 'Analytics & charts', included: true },
-        { text: 'Up to 5 domains', included: true },
-        { text: 'Exit-intent detection', included: true },
-        { text: 'Advanced popup behavior controls', included: true },
-        { text: 'Full design customization', included: true },
-        { text: 'Custom CSS editor', included: true },
-        { text: 'Priority email support', included: true },
-      ],
-    cta: 'Start Free Trial',
-    popular: true,
-  },
-  {
-      name: 'Business',
-      description: 'For enterprises and high-volume sites',
-      monthlyPrice: 29.5,
-      yearlyPrice: 29.5 * 12 * (1 - discount),
-      features: [
-        { text: 'Unlimited responses', included: true },
-        { text: 'Unlimited questions', included: true },
-        { text: 'Advanced analytics & charts', included: true },
-        { text: 'Unlimited domains', included: true },
-        { text: 'Exit-intent detection', included: true },
-        { text: 'Advanced popup behavior controls', included: true },
-        { text: 'Full design customization', included: true },
-        { text: 'Custom CSS editor', included: true },
-        { text: 'Priority email support', included: true },
-      ],
-    cta: 'Contact Sales',
-      popular: false,
-    },
-  ]
-
-  const getPrice = (plan) => {
-    if (plan.monthlyPrice === 0) return '$0'
-    const price = isYearly ? plan.yearlyPrice / 12 : plan.monthlyPrice
-    return `$${price.toFixed(2)}`
-  }
-
-  const getSavings = (plan) => {
-    if (plan.monthlyPrice === 0 || !isYearly) return null
-    const monthlyCost = plan.monthlyPrice * 12
-    const yearlyCost = plan.yearlyPrice
-    const savings = monthlyCost - yearlyCost
-    return `Save $${savings.toFixed(0)}/year`
-  }
+  // Use shared BASE_PLANS so marketing pricing never drifts from the actual product plans.
+  const plans = BASE_PLANS.map((plan) => {
+    if (plan.tier === 'free') {
+      return { ...plan, cta: 'Get Started Free', popular: false }
+    }
+    if (plan.tier === 'standard') {
+      return { ...plan, cta: 'Start Free Trial', popular: true }
+    }
+    return { ...plan, cta: 'Contact Sales', popular: false }
+  })
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -373,7 +343,7 @@ function PricingTable() {
                 <div className="space-y-1">
                   <div className="flex items-baseline justify-center gap-1">
                     <span className="text-4xl md:text-5xl font-bold tracking-tight">
-                      {getPrice(plan)}
+                      {getDisplayPrice(plan, { isYearly, discount })}
                     </span>
                     {plan.monthlyPrice > 0 && (
                       <span className="text-sm md:text-base text-muted-foreground">/month</span>
@@ -381,12 +351,12 @@ function PricingTable() {
                   </div>
                   {isYearly && plan.monthlyPrice > 0 && (
                     <p className="text-sm text-green-600 dark:text-green-400 font-medium">
-                      {getSavings(plan)}
+                      {getYearlySavings(plan, { discount })}
                     </p>
                   )}
                   {isYearly && plan.monthlyPrice > 0 && (
                     <p className="text-xs text-muted-foreground">
-                      Billed ${plan.yearlyPrice.toFixed(2)} annually
+                      Billed ${(plan.monthlyPrice * 12 * (1 - (isYearly ? discount : 0))).toFixed(2)} annually
                     </p>
                   )}
                 </div>
@@ -435,11 +405,25 @@ export function Landing() {
   const [copiedCode, setCopiedCode] = useState(false)
   const [openFaqIndex, setOpenFaqIndex] = useState(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [showScrollTop, setShowScrollTop] = useState(false)
 
   const handleCopyCode = () => {
     navigator.clipboard.writeText('<script src="https://cdn.feedback-flow.com/embed.js" data-site-key="your-key"></script>')
     setCopiedCode(true)
     setTimeout(() => setCopiedCode(false), 2000)
+  }
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowScrollTop(window.scrollY > 400)
+    }
+    window.addEventListener('scroll', handleScroll)
+    handleScroll()
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
@@ -1072,38 +1056,48 @@ export function Landing() {
             </motion.div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-              >
-                <Card className="h-full bg-white dark:bg-slate-800 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 border-2">
-                  <CardHeader className="pb-6">
-                    <div className="flex items-center space-x-1 mb-4">
-                      {[...Array(testimonial.rating)].map((_, i) => (
-                        <Star key={i} className="h-5 w-5 fill-yellow-400 text-yellow-400" />
-                      ))}
-                    </div>
-                    <CardDescription className="text-base leading-relaxed text-foreground font-medium">
-                      "{testimonial.content}"
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="flex items-center space-x-4 pt-4 border-t">
-                      <div className="text-4xl">{testimonial.image}</div>
-                      <div>
-                        <div className="font-bold text-foreground">{testimonial.name}</div>
-                        <div className="text-sm text-muted-foreground">{testimonial.role}</div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
+          <div className="space-y-10">
+            {testimonialRows.map((row, rowIndex) => {
+              const duplicatedRow = [...row, ...row]
+              const directionClass = rowIndex % 2 === 1 ? 'testimonial-track--reverse' : ''
+
+              return (
+                <div key={`testimonial-row-${rowIndex}`} className="relative overflow-hidden">
+                  <div className={`flex gap-6 testimonial-track ${directionClass}`}>
+                    {duplicatedRow.map((testimonial, cardIndex) => {
+                      const isDuplicate = cardIndex >= row.length
+                      return (
+                        <Card
+                          key={`${testimonial.name}-${rowIndex}-${cardIndex}`}
+                          className="w-full md:w-1/3 min-w-[260px] md:min-w-[320px] lg:min-w-[360px] max-w-md flex-shrink-0 bg-white dark:bg-slate-800 hover:-translate-y-1 transition-transform duration-300 border-2"
+                          aria-hidden={isDuplicate}
+                        >
+                          <CardHeader className="pb-6">
+                            <div className="flex items-center space-x-1 mb-4">
+                              {[...Array(testimonial.rating)].map((_, i) => (
+                                <Star key={i} className="h-5 w-5 fill-yellow-400 text-yellow-400" />
+                              ))}
+                            </div>
+                            <CardDescription className="text-base leading-relaxed text-foreground font-medium">
+                              "{testimonial.content}"
+                            </CardDescription>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="flex items-center space-x-4 pt-4 border-t">
+                              <div className="text-4xl">{testimonial.image}</div>
+                              <div>
+                                <div className="font-bold text-foreground">{testimonial.name}</div>
+                                <div className="text-sm text-muted-foreground">{testimonial.role}</div>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      )
+                    })}
+                  </div>
+                </div>
+              )
+            })}
           </div>
         </div>
       </section>
@@ -1172,47 +1166,6 @@ export function Landing() {
             ))}
           </div>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            viewport={{ once: true }}
-            className="mt-12 text-center"
-          >
-            <p className="text-muted-foreground mb-4">Still have questions?</p>
-            <Button variant="outline" size="lg">
-              <Mail className="mr-2 h-5 w-5" />
-              Contact Support
-            </Button>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Trust Badges */}
-      <section className="py-16 border-y bg-muted/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            <div>
-              <Shield className="h-12 w-12 text-green-600 mx-auto mb-3" />
-              <div className="font-semibold">GDPR Compliant</div>
-              <div className="text-sm text-muted-foreground">Data protection</div>
-            </div>
-            <div>
-              <Lock className="h-12 w-12 text-blue-600 mx-auto mb-3" />
-              <div className="font-semibold">SSL Encrypted</div>
-              <div className="text-sm text-muted-foreground">Secure transmission</div>
-            </div>
-            <div>
-              <Cpu className="h-12 w-12 text-indigo-600 mx-auto mb-3" />
-              <div className="font-semibold">99.9% Uptime</div>
-              <div className="text-sm text-muted-foreground">Always available</div>
-            </div>
-            <div>
-              <Clock className="h-12 w-12 text-purple-600 mx-auto mb-3" />
-              <div className="font-semibold">24/7 Monitoring</div>
-              <div className="text-sm text-muted-foreground">Reliable service</div>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -1240,28 +1193,28 @@ export function Landing() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center px-4">
               <Link to="/signup" className="w-full sm:w-auto">
-                <Button size="lg" variant="secondary" className="w-full sm:w-auto text-base sm:text-lg px-8 sm:px-10 h-12 sm:h-14 shadow-2xl hover:scale-105 transition-transform">
-                  Start Free Trial
+                <Button
+                  size="lg"
+                  variant="default"
+                  className="w-full sm:w-auto text-base sm:text-lg px-8 sm:px-10 h-12 sm:h-14 bg-white text-blue-700 hover:bg-white/90 hover:text-blue-800 border border-white/30 shadow-xl hover:shadow-2xl transition duration-300"
+                >
+                  Get Started Free
                   <ArrowRight className="ml-2 h-4 sm:h-5 w-4 sm:w-5" />
                 </Button>
               </Link>
-              <Button size="lg" variant="outline" className="w-full sm:w-auto text-base sm:text-lg px-8 sm:px-10 h-12 sm:h-14 border-2 border-white text-white hover:bg-white hover:text-blue-600 transition-all">
-                <Mail className="mr-2 h-4 sm:h-5 w-4 sm:w-5" />
-                Contact Sales
-              </Button>
             </div>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-6 text-sm text-blue-100">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-5 w-5" />
-                <span>No credit card required</span>
-              </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="h-5 w-5" />
                 <span>Free forever plan</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="h-5 w-5" />
-                <span>14-day trial on paid plans</span>
+                <span>Setup in 60 seconds</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="h-5 w-5" />
+                <span>7-day money-back guarantee</span>
               </div>
             </div>
           </motion.div>
@@ -1324,6 +1277,16 @@ export function Landing() {
           </div>
         </div>
       </footer>
+      {showScrollTop && (
+        <button
+          type="button"
+          onClick={scrollToTop}
+          aria-label="Back to top"
+          className="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-primary text-white shadow-xl border border-primary/20"
+        >
+          <ArrowUp className="h-5 w-5 mx-auto" />
+        </button>
+      )}
     </div>
   )
 }

@@ -29,7 +29,7 @@ export function VerifyEmail() {
 
   // use shared supabase client
 
-  const { register, handleSubmit, setValue, formState: { errors } } = useForm({
+  const { register, handleSubmit, setValue, formState: { errors }, getValues } = useForm({
     resolver: zodResolver(schema),
     defaultValues: { email: initialEmail, code: '' }
   })
@@ -58,7 +58,9 @@ export function VerifyEmail() {
     }
   }
 
-  const resend = async (email) => {
+  const resend = async () => {
+    // Read the latest email value from the form instead of querying the DOM directly.
+    const email = getValues('email')
     if (cooldown > 0) return
     setCooldown(30)
     try {
@@ -95,7 +97,7 @@ export function VerifyEmail() {
             </form>
 
             <div className="mt-4 text-center text-sm">
-              <Button type="button" variant="link" onClick={() => resend((document.getElementById('email') || {}).value)} disabled={cooldown > 0}>
+              <Button type="button" variant="link" onClick={resend} disabled={cooldown > 0}>
                 {cooldown > 0 ? `Resend in ${cooldown}s` : 'Resend code'}
               </Button>
             </div>

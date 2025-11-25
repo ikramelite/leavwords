@@ -21,6 +21,21 @@ router.get('/', async (req, res) => {
     // Get user's questions and settings
     const questions = await db.listQuestions(user.id);
     const settings = await db.getSettings(user.id);
+
+    // Very small, defensive sanitizer for custom CSS.
+    // Goal: allow normal CSS while preventing obvious attempts to break out of <style> or inject scripts.
+    const sanitizeCustomCss = (css) => {
+      if (typeof css !== 'string') return '';
+      let safe = css;
+      // Strip any closing </style> tags that could terminate the style block.
+      safe = safe.replace(/<\/style/gi, '');
+      // Strip any <script> tags if someone pastes JS instead of CSS.
+      safe = safe.replace(/<script/gi, '');
+      // As a final guard, remove raw '<' characters to avoid new HTML tags being created.
+      safe = safe.replace(/</g, '');
+      return safe;
+    };
+
     // Allow preview overrides via query params (does not persist)
     const q = req.query || {};
     const design = {
@@ -29,7 +44,8 @@ router.get('/', async (req, res) => {
       textColor: (q.text_color || settings.text_color || '#111827'),
       buttonColor: (q.button_color || settings.button_color || '#4F46E5'),
       fontFamily: (q.font_family || settings.font_family || 'Inter'),
-      customCSS: (q.custom_css || settings.custom_css || ''),
+      // Apply sanitizer to both saved settings and live preview override.
+      customCSS: sanitizeCustomCss(q.custom_css || settings.custom_css || ''),
     };
 
     // Basic sanitizer/escape to safely inject into HTML
@@ -451,7 +467,7 @@ router.get('/', async (req, res) => {
       }
     }
     
-    /* Custom user CSS */
+    /* Custom user CSS (sanitized server-side to prevent breaking out of <style>) */
     ${design.customCSS || ''}
   </style>
 </head>
