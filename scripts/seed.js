@@ -7,7 +7,7 @@ const db = require('../server/dbConfig');
 
 async function seed() {
   try {
-    const email = 'demo@feedback-flow.test';
+    const email = 'demo@leavewords.test';
     const password = 'Password123!';
     
     const supabase = getSupabaseClient();

@@ -254,7 +254,7 @@ export function Pricing() {
           Our team is here to help you select the right plan for your needs.
         </p>
         <Button size="lg" variant="outline" asChild>
-          <a href="mailto:support@feedback-flow.com">Contact Sales</a>
+          <a href="mailto:support@leavewords.com">Contact Sales</a>
         </Button>
       </motion.div>
     </div>

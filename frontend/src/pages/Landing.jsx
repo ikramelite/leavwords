@@ -87,7 +87,7 @@ const howItWorks = [
     step: '01',
     title: 'Add One Line of Code',
     description: 'Copy the embed script from your dashboard and paste it before the closing </body> tag. Works with any website platform.',
-    code: '<script src="https://cdn.feedback-flow.com/embed.js" data-site-key="your-key"></script>',
+    code: '<script src="https://cdn.leavewords.com/embed.js" data-site-key="your-key"></script>',
   },
   {
     step: '02',
@@ -142,7 +142,7 @@ const testimonials = [
     name: 'David Park',
     role: 'Growth Lead, FunnelFox',
     image: '🧑‍🚀',
-    content: 'Feedback-Flow surfaces the exact blockers in our funnel. We ship improvements weekly with conviction now.',
+    content: 'Leavewords surfaces the exact blockers in our funnel. We ship improvements weekly with conviction now.',
     rating: 5,
   },
   {
@@ -408,7 +408,7 @@ export function Landing() {
   const [showScrollTop, setShowScrollTop] = useState(false)
 
   const handleCopyCode = () => {
-    navigator.clipboard.writeText('<script src="https://cdn.feedback-flow.com/embed.js" data-site-key="your-key"></script>')
+    navigator.clipboard.writeText('<script src="https://cdn.leavewords.com/embed.js" data-site-key="your-key"></script>')
     setCopiedCode(true)
     setTimeout(() => setCopiedCode(false), 2000)
   }
@@ -437,7 +437,7 @@ export function Landing() {
               <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center">
                 <Target className="h-5 w-5 text-white" />
               </div>
-              <span className="text-lg sm:text-xl font-bold">Feedback-Flow</span>
+              <span className="text-lg sm:text-xl font-bold">Leavewords</span>
             </div>
 
             {/* Desktop Menu */}
@@ -565,7 +565,7 @@ export function Landing() {
           />
         </div>
         
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-32">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 md:py-20">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -589,36 +589,32 @@ export function Landing() {
               with full white-label customization. Understand the "why" behind your bounce rate.
             </p>
 
-            <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center px-4">
+            <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center px-4">
               <Link to="/signup" className="w-full sm:w-auto">
                 <Button size="lg" className="w-full sm:w-auto text-base sm:text-lg px-6 sm:px-8 h-12 sm:h-14">
-                  Start Free Trial
+                  Get Started Free
                   <ArrowRight className="ml-2 h-4 sm:h-5 w-4 sm:w-5" />
                 </Button>
               </Link>
-              <Button size="lg" variant="outline" className="w-full sm:w-auto text-base sm:text-lg px-6 sm:px-8 h-12 sm:h-14">
-                <Eye className="mr-2 h-4 sm:h-5 w-4 sm:w-5" />
-                Watch Demo
-              </Button>
             </div>
 
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-6 text-sm text-muted-foreground">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-sm text-muted-foreground">
               <div className="flex items-center">
                 <CheckCircle2 className="h-5 w-5 text-green-600 mr-2" />
                 <span>Free forever plan</span>
               </div>
               <div className="flex items-center">
                 <CheckCircle2 className="h-5 w-5 text-green-600 mr-2" />
-                <span>No credit card required</span>
+                <span>Setup in 60 seconds</span>
               </div>
               <div className="flex items-center">
                 <CheckCircle2 className="h-5 w-5 text-green-600 mr-2" />
-                <span>Setup in 60 seconds</span>
+                <span>7-day money-back guarantee</span>
               </div>
             </div>
 
             {/* Stats Bar */}
-            <div className="mt-16 sm:mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 px-4">
+            <div className="mt-12 sm:mt-16 grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-8 px-4">
               {stats.map((stat, index) => (
                 <motion.div
                   key={index}
@@ -639,7 +635,7 @@ export function Landing() {
       </section>
 
       {/* Problem-Agitate-Solution */}
-      <section className="py-24 bg-muted/30">
+      <section className="py-16 sm:py-24 bg-muted/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div
@@ -683,7 +679,7 @@ export function Landing() {
               </h2>
               <div className="space-y-4 text-lg text-muted-foreground">
                 <p>
-                  Feedback-Flow detects the exact moment a visitor is about to leave and displays 
+                  Leavewords detects the exact moment a visitor is about to leave and displays 
                   a beautiful, non-intrusive popup asking why.
                 </p>
                 <p>
@@ -710,7 +706,7 @@ export function Landing() {
       </section>
 
       {/* Benefits Section */}
-      <section id="features" className="py-24 bg-background">
+      <section id="features" className="py-16 sm:py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-20">
             <motion.div
@@ -723,7 +719,7 @@ export function Landing() {
                 POWERFUL FEATURES
               </div>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold">
-                Why Feedback-Flow?
+                Why Leavewords?
               </h2>
               <p className="mt-4 text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto">
                 Everything you need to capture, analyze, and act on visitor feedback
@@ -758,7 +754,7 @@ export function Landing() {
       </section>
 
       {/* How It Works Section */}
-      <section id="how-it-works" className="py-24 bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-slate-900 dark:to-slate-800">
+      <section id="how-it-works" className="py-16 sm:py-24 bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-slate-900 dark:to-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-20">
             <motion.div
@@ -861,7 +857,7 @@ export function Landing() {
       </section>
 
       {/* Use Cases Section */}
-      <section className="py-24 bg-gradient-to-b from-background to-slate-50 dark:to-slate-900/50">
+      <section className="py-16 sm:py-24 bg-gradient-to-b from-background to-slate-50 dark:to-slate-900/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <motion.div
@@ -914,7 +910,7 @@ export function Landing() {
       </section>
 
       {/* Comparison Section */}
-      <section className="py-24 bg-background">
+      <section className="py-16 sm:py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <motion.div
@@ -930,7 +926,7 @@ export function Landing() {
                 How We Compare
               </h2>
               <p className="mt-4 text-lg text-muted-foreground">
-                See why Feedback-Flow beats traditional surveys and analytics
+                See why Leavewords beats traditional surveys and analytics
               </p>
             </motion.div>
           </div>
@@ -952,7 +948,7 @@ export function Landing() {
                           <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center">
                             <Target className="h-5 w-5 text-white" />
                           </div>
-                          <span className="text-primary">Feedback-Flow</span>
+                          <span className="text-primary">Leavewords</span>
                         </div>
                       </th>
                       <th className="px-6 py-4 text-center font-semibold text-muted-foreground">
@@ -1025,7 +1021,7 @@ export function Landing() {
               </p>
               <Link to="/signup">
                 <Button size="lg" className="text-lg px-8">
-                  Try Feedback-Flow Free
+                  Try Leavewords Free
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </Link>
@@ -1035,7 +1031,7 @@ export function Landing() {
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-24 bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-900 dark:to-slate-800">
+      <section className="py-16 sm:py-24 bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-900 dark:to-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <motion.div
@@ -1103,12 +1099,12 @@ export function Landing() {
       </section>
 
       {/* Pricing Section */}
-      <section id="pricing" className="py-24 bg-slate-50 dark:bg-slate-900/50">
+      <section id="pricing" className="py-16 sm:py-24 bg-slate-50 dark:bg-slate-900/50">
         <PricingTable />
       </section>
 
       {/* FAQ Section */}
-      <section id="faq" className="py-24 bg-white dark:bg-slate-950">
+      <section id="faq" className="py-16 sm:py-24 bg-white dark:bg-slate-950">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <motion.div
@@ -1124,7 +1120,7 @@ export function Landing() {
                 Frequently Asked Questions
               </h2>
               <p className="mt-4 text-lg text-muted-foreground">
-                Everything you need to know about Feedback-Flow
+                Everything you need to know about Leavewords
               </p>
             </motion.div>
           </div>
@@ -1170,7 +1166,7 @@ export function Landing() {
       </section>
 
       {/* Final CTA Section */}
-      <section className="py-24 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 text-white relative overflow-hidden">
+      <section className="py-16 sm:py-24 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 text-white relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-white/[0.08]" />
         <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl" />
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-white/10 rounded-full blur-3xl" />
@@ -1186,7 +1182,7 @@ export function Landing() {
               Ready to Understand Your Visitors?
             </h2>
             <p className="text-xl text-blue-50 mb-3">
-              Join 15,000+ websites using Feedback-Flow to capture valuable insights
+              Join 15,000+ websites using Leavewords to capture valuable insights
             </p>
             <p className="text-lg text-blue-100 mb-10">
               Start your free trial today. No credit card required. Setup in 60 seconds.
@@ -1240,7 +1236,7 @@ export function Landing() {
 
             {/* Center - Copyright */}
             <div className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 order-last md:order-none text-center">
-              © 2025, Feedback-Flow, All Rights Reserved.
+              © 2025, Leavewords, All Rights Reserved.
             </div>
 
             {/* Right Side - Social Icons */}

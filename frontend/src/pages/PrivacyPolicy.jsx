@@ -10,9 +10,9 @@ export function PrivacyPolicy() {
     {
       id: 'introduction',
       title: '1. Introduction',
-      content: `Welcome to Feedback-Flow. We are committed to protecting your privacy and ensuring transparency about how we collect, use, and safeguard your information.
+      content: `Welcome to Leavewords. We are committed to protecting your privacy and ensuring transparency about how we collect, use, and safeguard your information.
 
-By using Feedback-Flow, you agree to the collection and use of information in accordance with this policy.`
+By using Leavewords, you agree to the collection and use of information in accordance with this policy.`
     },
     {
       id: 'information-we-collect',
@@ -71,7 +71,7 @@ In case of a data breach, affected users will be notified within 72 hours.`
 • Delete your account and associated data
 • Opt-out of non-essential communications
 
-For GDPR users: We act as Data Controller for your account data and Data Processor for feedback collected on your behalf. Contact us at privacy@feedback-flow.com to exercise your rights.`
+For GDPR users: We act as Data Controller for your account data and Data Processor for feedback collected on your behalf. Contact us at privacy@leavewords.com to exercise your rights.`
     },
     {
       id: 'cookies',
@@ -90,8 +90,8 @@ Our embed script uses session storage to track popup display frequency. We do no
       title: '9. Contact Us',
       content: `For privacy-related questions or requests:
 
-**Email:** privacy@feedback-flow.com
-**Support:** support@feedback-flow.com
+**Email:** privacy@leavewords.com
+**Support:** support@leavewords.com
 
 We respond to general inquiries within 5 business days and data requests within 30 days.`
     }
@@ -107,7 +107,7 @@ We respond to general inquiries within 5 business days and data requests within 
               <div className="h-7 w-7 sm:h-8 sm:w-8 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center">
                 <Target className="h-4 w-4 sm:h-5 sm:w-5 text-white" />
               </div>
-              <span className="text-base sm:text-xl font-bold">Feedback-Flow</span>
+              <span className="text-base sm:text-xl font-bold">Leavewords</span>
             </Link>
             <Link to="/">
               <Button variant="ghost" size="sm" className="text-xs sm:text-sm">
@@ -136,7 +136,7 @@ We respond to general inquiries within 5 business days and data requests within 
               Privacy Policy
             </h1>
             <p className="text-sm sm:text-base lg:text-lg text-muted-foreground max-w-2xl mx-auto px-2">
-              Your privacy matters to us. This policy explains how Feedback-Flow collects, uses, and protects your information.
+              Your privacy matters to us. This policy explains how Leavewords collects, uses, and protects your information.
             </p>
             <p className="text-xs sm:text-sm text-muted-foreground mt-3 sm:mt-4">
               Last Updated: {lastUpdated}
@@ -223,7 +223,7 @@ We respond to general inquiries within 5 business days and data requests within 
               <div className="h-5 w-5 sm:h-6 sm:w-6 rounded bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center">
                 <Target className="h-3 w-3 sm:h-4 sm:w-4 text-white" />
               </div>
-              <span className="text-xs sm:text-sm font-semibold">Feedback-Flow</span>
+              <span className="text-xs sm:text-sm font-semibold">Leavewords</span>
             </div>
 
             {/* Links */}
@@ -241,7 +241,7 @@ We respond to general inquiries within 5 business days and data requests within 
 
             {/* Copyright */}
             <p className="text-xs sm:text-sm text-muted-foreground">
-              © 2025 Feedback-Flow
+              © 2025 Leavewords
             </p>
           </div>
         </div>

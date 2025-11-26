@@ -5,7 +5,7 @@ export const BASE_PLANS = [
   {
     tier: 'free',
     name: 'Free',
-    description: 'Perfect for trying out Feedback-Flow',
+    description: 'Perfect for trying out Leavewords',
     monthlyPrice: 0,
     // yearlyPrice is computed as needed; for free tier it stays 0.
     features: [

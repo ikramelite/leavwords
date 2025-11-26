@@ -64,7 +64,7 @@ app.use((req, res, next) => {
     ? {
         origin: true, // allow any origin for public resources
         methods: ['GET', 'POST', 'OPTIONS'],
-        allowedHeaders: ['Content-Type', 'x-feedback-flow-key'],
+        allowedHeaders: ['Content-Type', 'x-leavewords-key'],
         credentials: false,
       }
     : {
@@ -76,7 +76,7 @@ app.use((req, res, next) => {
           return callback(new Error('Not allowed by CORS'));
         },
         methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-        allowedHeaders: ['Content-Type', 'Authorization', 'x-feedback-flow-key'],
+        allowedHeaders: ['Content-Type', 'Authorization', 'x-leavewords-key'],
         credentials: false,
       };
 

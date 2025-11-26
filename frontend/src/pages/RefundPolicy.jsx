@@ -16,7 +16,7 @@ export function RefundPolicy() {
               <div className="h-7 w-7 sm:h-8 sm:w-8 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center">
                 <Target className="h-4 w-4 sm:h-5 sm:w-5 text-white" />
               </div>
-              <span className="text-base sm:text-xl font-bold">Feedback-Flow</span>
+              <span className="text-base sm:text-xl font-bold">Leavewords</span>
             </Link>
             <Link to="/">
               <Button variant="ghost" size="sm" className="text-xs sm:text-sm">
@@ -45,7 +45,7 @@ export function RefundPolicy() {
               Refund Policy
             </h1>
             <p className="text-sm sm:text-base lg:text-lg text-muted-foreground max-w-2xl mx-auto px-2">
-              We stand behind Feedback-Flow with a fair, transparent refund policy.
+              We stand behind Leavewords with a fair, transparent refund policy.
             </p>
             <p className="text-xs sm:text-sm text-muted-foreground mt-3 sm:mt-4">
               Last Updated: {lastUpdated}
@@ -83,7 +83,7 @@ export function RefundPolicy() {
               </h2>
               <div className="text-sm sm:text-base text-muted-foreground leading-relaxed space-y-3 sm:space-y-4">
                 <p>
-                  We believe in the value Feedback-Flow provides. That's why we offer a <strong className="text-foreground">risk-free 7-day refund</strong> on your <strong className="text-foreground">FIRST upgrade</strong> — but only if the tool was actually tested.
+                  We believe in the value Leavewords provides. That's why we offer a <strong className="text-foreground">risk-free 7-day refund</strong> on your <strong className="text-foreground">FIRST upgrade</strong> — but only if the tool was actually tested.
                 </p>
                 <p>
                   We want you to experience the power of exit-intent feedback collection before making a final decision. If you've genuinely tried our service and it doesn't meet your needs, we'll make it right.
@@ -225,7 +225,7 @@ export function RefundPolicy() {
                     </div>
                     <div>
                       <p className="font-semibold text-foreground">Email us</p>
-                      <p>Send your request to <strong className="text-primary">support@feedback-flow.com</strong></p>
+                      <p>Send your request to <strong className="text-primary">support@leavewords.com</strong></p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4 p-4 bg-muted/50 rounded-lg">
@@ -267,11 +267,11 @@ export function RefundPolicy() {
               viewport={{ once: true, margin: "-50px" }}
             >
               <h2 className="text-lg sm:text-xl lg:text-2xl font-bold mb-3 sm:mb-4 text-foreground">
-                Our Confidence in Feedback-Flow
+                Our Confidence in Leavewords
               </h2>
               <div className="text-sm sm:text-base text-muted-foreground leading-relaxed space-y-3 sm:space-y-4">
                 <p>
-                  We've built Feedback-Flow to deliver real, actionable insights that help businesses understand why visitors leave. Our customers consistently see improved conversion rates and deeper understanding of their audience.
+                  We've built Leavewords to deliver real, actionable insights that help businesses understand why visitors leave. Our customers consistently see improved conversion rates and deeper understanding of their audience.
                 </p>
                 <p>
                   This refund policy exists because we're confident in the value we provide. We want you to genuinely test the platform, see the results for yourself, and make an informed decision.
@@ -282,7 +282,7 @@ export function RefundPolicy() {
                     <p className="font-semibold text-foreground">Join thousands of satisfied users</p>
                   </div>
                   <p>
-                    Over 15,000 websites trust Feedback-Flow to capture valuable exit-intent insights. We're here to help you succeed.
+                    Over 15,000 websites trust Leavewords to capture valuable exit-intent insights. We're here to help you succeed.
                   </p>
                 </div>
               </div>
@@ -303,7 +303,7 @@ export function RefundPolicy() {
                   Our support team is here to help with any questions about refunds or your account.
                 </p>
                 <Button asChild size="lg" className="w-full sm:w-auto">
-                  <a href="mailto:support@feedback-flow.com">
+                  <a href="mailto:support@leavewords.com">
                     <Mail className="h-4 w-4 mr-2" />
                     Contact Support
                   </a>
@@ -324,7 +324,7 @@ export function RefundPolicy() {
               <div className="h-5 w-5 sm:h-6 sm:w-6 rounded bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center">
                 <Target className="h-3 w-3 sm:h-4 sm:w-4 text-white" />
               </div>
-              <span className="text-xs sm:text-sm font-semibold">Feedback-Flow</span>
+              <span className="text-xs sm:text-sm font-semibold">Leavewords</span>
             </div>
 
             {/* Links */}
@@ -342,7 +342,7 @@ export function RefundPolicy() {
 
             {/* Copyright */}
             <p className="text-xs sm:text-sm text-muted-foreground">
-              © 2025 Feedback-Flow
+              © 2025 Leavewords
             </p>
           </div>
         </div>

@@ -1,4 +1,4 @@
-# Feedback-Flow
+# Leavewords
 
 **A micro-SaaS exit-intent feedback platform with enterprise-grade security and full white-label customization.**
 
@@ -59,7 +59,7 @@ VITE_API_URL=http://localhost:3000
 npm run seed
 ```
 
-Demo account: `demo@feedback-flow.test` / `Password123!`
+Demo account: `demo@leavewords.test` / `Password123!`
 
 ### 5. Start Development Servers
 
@@ -86,7 +86,7 @@ npm run dev:all
 ## 🏗️ Project Structure
 
 ```
-feedback-flow/
+leavewords/
 ├── frontend/           # React + Vite frontend
 │   ├── src/
 │   │   ├── components/  # UI components (shadcn/ui)

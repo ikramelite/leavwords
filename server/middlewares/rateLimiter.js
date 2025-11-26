@@ -11,7 +11,7 @@ const feedbackIpLimiter = rateLimit({
 const feedbackKeyLimiter = rateLimit({
   windowMs: 24 * 60 * 60 * 1000,
   max: parseInt(process.env.RATE_LIMIT_API_KEY_MAX || '300', 10),
-  keyGenerator: (req) => req.headers['x-feedback-flow-key'] || 'anonymous',
+  keyGenerator: (req) => req.headers['x-leavewords-key'] || 'anonymous',
   standardHeaders: true,
   legacyHeaders: false,
 });

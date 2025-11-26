@@ -522,7 +522,7 @@ router.get('/', async (req, res) => {
   </form>
 
   <div class="branding">
-    Powered by <a href="https://feedback-flow.com" target="_blank">Feedback-Flow</a>
+    Powered by <a href="https://leavewords.com" target="_blank">Leavewords</a>
   </div>
 
   <script>
@@ -624,7 +624,7 @@ router.get('/', async (req, res) => {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'x-feedback-flow-key': SITE_KEY
+            'x-leavewords-key': SITE_KEY
           },
           body: JSON.stringify({
             content: feedbackContent,

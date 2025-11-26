@@ -1,4 +1,4 @@
-# Feedback-Flow - Complete Project Documentation
+# Leavewords - Complete Project Documentation
 
 **AI-Ready Documentation**: This document contains the complete project context for AI assistants to understand and work with this codebase.
 
@@ -6,7 +6,7 @@
 
 ## 📋 Project Overview
 
-**Feedback-Flow** is a micro-SaaS platform for collecting exit-intent feedback through customizable popups. Users can embed a secure script on their website to capture visitor feedback before they leave.
+**Leavewords** is a micro-SaaS platform for collecting exit-intent feedback through customizable popups. Users can embed a secure script on their website to capture visitor feedback before they leave.
 
 ### Core Value Proposition
 - Capture exit-intent feedback with beautiful, customizable popups
@@ -373,7 +373,7 @@ Returns public CDN URL → Stored in design_settings.logo
 Popup loads logo from CDN (fast!)
 ```
 
-**Storage bucket**: `feedback-flow-logos`
+**Storage bucket**: `leavewords-logos`
 **Structure**: `{user_id}/{uuid}.{ext}`
 **Access**: Public read, authenticated write
 
@@ -714,7 +714,7 @@ Both provide same interface - routes don't need to change.
 
 ### Logo upload fails
 - **Cause**: Supabase Storage bucket doesn't exist
-- **Fix**: Create `feedback-flow-logos` bucket in Supabase Storage (or auto-created on first upload)
+- **Fix**: Create `leavewords-logos` bucket in Supabase Storage (or auto-created on first upload)
 
 ---
 
@@ -864,7 +864,7 @@ npm run dev
 ### What Can't Be Changed (By Design)
 - Core popup structure (for consistency)
 - Security features (protect SaaS value)
-- "Powered by Feedback-Flow" branding (legal protection)
+- "Powered by Leavewords" branding (legal protection)
 
 ---
 

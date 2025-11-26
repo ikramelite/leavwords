@@ -1,7 +1,7 @@
 {
-  "name": "feedback-flow",
+  "name": "leavewords",
   "version": "1.0.0",
-  "description": "Feedback-Flow exit-intent survey micro-SaaS",
+  "description": "Leavewords exit-intent survey micro-SaaS",
   "main": "server/index.js",
   "scripts": {
     "dev": "nodemon server/index.js",

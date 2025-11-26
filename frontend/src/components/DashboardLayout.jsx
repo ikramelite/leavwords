@@ -90,7 +90,7 @@ export function DashboardLayout() {
           <div className="flex items-center justify-between h-16 px-6 border-b">
             <Link to="/" className="flex items-center space-x-2">
               <Code2 className="h-6 w-6 text-primary" />
-              <span className="text-lg font-bold">Feedback-Flow</span>
+              <span className="text-lg font-bold">Leavewords</span>
             </Link>
             <Button
               variant="ghost"
@@ -176,17 +176,24 @@ export function DashboardLayout() {
             </div>
           )}
 
-          <Button variant="ghost" size="icon" onClick={toggleTheme}>
+          <button
+            onClick={toggleTheme}
+            className="h-8 w-8 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          >
             {theme === 'light' ? (
-              <Moon className="h-5 w-5" />
+              <Moon className="h-4 w-4" />
             ) : (
-              <Sun className="h-5 w-5" />
+              <Sun className="h-4 w-4" />
             )}
-          </Button>
+          </button>
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="hover:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0"
+              >
                 <Avatar className="h-8 w-8">
                   <AvatarFallback className="bg-primary text-primary-foreground text-xs">
                     {getInitials(user?.name)}
@@ -202,11 +209,17 @@ export function DashboardLayout() {
                 </div>
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => navigate('/dashboard/settings')}>
+              <DropdownMenuItem
+                onClick={() => navigate('/dashboard/settings')}
+                className="focus:bg-primary focus:text-primary-foreground"
+              >
                 <User className="mr-2 h-4 w-4" />
                 <span>Account Settings</span>
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={handleLogout}>
+              <DropdownMenuItem
+                onClick={handleLogout}
+                className="focus:bg-primary focus:text-primary-foreground"
+              >
                 <LogOut className="mr-2 h-4 w-4" />
                 <span>Logout</span>
               </DropdownMenuItem>

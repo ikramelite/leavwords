@@ -1,4 +1,4 @@
-# 🚀 Getting Started with Feedback-Flow
+# 🚀 Getting Started with Leavewords
 
 **Quick setup guide for backend API**
 
@@ -48,7 +48,7 @@ npm run seed
 ```
 
 This creates a demo account:
-- **Email**: `demo@feedback-flow.test`
+- **Email**: `demo@leavewords.test`
 - **Password**: `Password123!`
 
 ---
@@ -106,7 +106,7 @@ Add this to any website to enable exit-intent feedback collection.
 
 ## ✅ You're Done!
 
-Your Feedback-Flow API is ready to use!
+Your Leavewords API is ready to use!
 
 ---
 

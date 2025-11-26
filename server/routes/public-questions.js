@@ -3,7 +3,7 @@ const db = require('../dbConfig');
 // Public endpoint to get active questions by API key
 // This is called by the exit-intent script on customer websites
 module.exports = async function getPublicQuestions(req, res) {
-  const apiKey = req.headers['x-feedback-flow-key'] || req.query.api_key;
+  const apiKey = req.headers['x-leavewords-key'] || req.query.api_key;
 
   const isProd = (process.env.NODE_ENV || '').toLowerCase() === 'production';
   if (!isProd) {

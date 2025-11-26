@@ -1,6 +1,6 @@
-# Feedback-Flow Frontend
+# Leavewords Frontend
 
-Production-ready React frontend for the Feedback-Flow exit-intent feedback platform.
+Production-ready React frontend for the Leavewords exit-intent feedback platform.
 
 ## Tech Stack
 

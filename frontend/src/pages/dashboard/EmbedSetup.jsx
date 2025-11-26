@@ -175,7 +175,7 @@ export function EmbedSetup() {
       <div>
         <h1 className="text-3xl font-bold">Embed Setup</h1>
         <p className="text-muted-foreground mt-2">
-          Add Feedback-Flow to your website in one simple step
+          Add Leavewords to your website in one simple step
         </p>
       </div>
 

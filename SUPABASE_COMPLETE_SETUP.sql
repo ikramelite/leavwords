@@ -1,5 +1,5 @@
 -- ============================================
--- Feedback-Flow Complete Supabase Setup
+-- Leavewords Complete Supabase Setup
 -- Run this in Supabase SQL Editor
 -- ============================================
 
@@ -243,5 +243,5 @@ COMMENT ON TABLE support_tickets IS 'Support inquiries created by users from Hel
 -- ============================================
 -- DONE!
 -- ============================================
--- Your Supabase database is ready for Feedback-Flow!
+-- Your Supabase database is ready for Leavewords!
 

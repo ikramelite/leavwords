@@ -10,14 +10,14 @@ export function TermsAndConditions() {
     {
       id: 'agreement',
       title: '1. Agreement to Terms',
-      content: `By accessing or using Feedback-Flow ("Service"), you agree to be bound by these Terms and Conditions ("Terms"). If you disagree with any part of these Terms, you may not access or use our Service.
+      content: `By accessing or using Leavewords ("Service"), you agree to be bound by these Terms and Conditions ("Terms"). If you disagree with any part of these Terms, you may not access or use our Service.
 
 These Terms apply to all visitors, users, and customers who access or use the Service. By creating an account or using any part of the Service, you acknowledge that you have read, understood, and agree to be bound by these Terms.`
     },
     {
       id: 'description',
       title: '2. Description of Service',
-      content: `Feedback-Flow is a software-as-a-service (SaaS) platform that enables website owners to collect exit-intent feedback through customizable popups.
+      content: `Leavewords is a software-as-a-service (SaaS) platform that enables website owners to collect exit-intent feedback through customizable popups.
 
 **Our Service includes:**
 • Exit-intent detection and popup display technology
@@ -70,7 +70,7 @@ We reserve the right to suspend or terminate accounts that violate these terms w
     {
       id: 'intellectual-property',
       title: '6. Intellectual Property',
-      content: `**Our Property:** The Service, including its original content, features, functionality, design, and branding, is owned by Feedback-Flow and protected by intellectual property laws.
+      content: `**Our Property:** The Service, including its original content, features, functionality, design, and branding, is owned by Leavewords and protected by intellectual property laws.
 
 **Your Content:** You retain ownership of content you create (questions, custom CSS, uploaded logos). By uploading content, you grant us a license to use it solely for providing the Service.
 
@@ -105,7 +105,7 @@ We reserve the right to suspend or terminate accounts that violate these terms w
       title: '9. Limitation of Liability',
       content: `**Disclaimer:** The Service is provided "as is" and "as available" without warranties of any kind, either express or implied.
 
-**Limitation:** To the maximum extent permitted by law, Feedback-Flow shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including loss of profits, data, or business opportunities.
+**Limitation:** To the maximum extent permitted by law, Leavewords shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including loss of profits, data, or business opportunities.
 
 **Cap on Liability:** Our total liability for any claims arising from your use of the Service shall not exceed the amount you paid us in the 12 months preceding the claim.
 
@@ -114,7 +114,7 @@ We reserve the right to suspend or terminate accounts that violate these terms w
     {
       id: 'indemnification',
       title: '10. Indemnification',
-      content: `You agree to indemnify, defend, and hold harmless Feedback-Flow, its officers, directors, employees, and agents from any claims, damages, losses, liabilities, and expenses (including legal fees) arising from:
+      content: `You agree to indemnify, defend, and hold harmless Leavewords, its officers, directors, employees, and agents from any claims, damages, losses, liabilities, and expenses (including legal fees) arising from:
 
 • Your use of the Service
 • Your violation of these Terms
@@ -156,8 +156,8 @@ If any provision of these Terms is found to be unenforceable, the remaining prov
       title: '14. Contact Us',
       content: `If you have any questions about these Terms and Conditions, please contact us:
 
-**Email:** legal@feedback-flow.com
-**Support:** support@feedback-flow.com
+**Email:** legal@leavewords.com
+**Support:** support@leavewords.com
 
 We will respond to inquiries within 5 business days.`
     }
@@ -173,7 +173,7 @@ We will respond to inquiries within 5 business days.`
               <div className="h-7 w-7 sm:h-8 sm:w-8 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center">
                 <Target className="h-4 w-4 sm:h-5 sm:w-5 text-white" />
               </div>
-              <span className="text-base sm:text-xl font-bold">Feedback-Flow</span>
+              <span className="text-base sm:text-xl font-bold">Leavewords</span>
             </Link>
             <Link to="/">
               <Button variant="ghost" size="sm" className="text-xs sm:text-sm">
@@ -202,7 +202,7 @@ We will respond to inquiries within 5 business days.`
               Terms & Conditions
             </h1>
             <p className="text-sm sm:text-base lg:text-lg text-muted-foreground max-w-2xl mx-auto px-2">
-              Please read these terms carefully before using Feedback-Flow. By using our service, you agree to these terms.
+              Please read these terms carefully before using Leavewords. By using our service, you agree to these terms.
             </p>
             <p className="text-xs sm:text-sm text-muted-foreground mt-3 sm:mt-4">
               Last Updated: {lastUpdated}
@@ -289,7 +289,7 @@ We will respond to inquiries within 5 business days.`
               <div className="h-5 w-5 sm:h-6 sm:w-6 rounded bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center">
                 <Target className="h-3 w-3 sm:h-4 sm:w-4 text-white" />
               </div>
-              <span className="text-xs sm:text-sm font-semibold">Feedback-Flow</span>
+              <span className="text-xs sm:text-sm font-semibold">Leavewords</span>
             </div>
 
             {/* Links */}
@@ -307,7 +307,7 @@ We will respond to inquiries within 5 business days.`
 
             {/* Copyright */}
             <p className="text-xs sm:text-sm text-muted-foreground">
-              © 2025 Feedback-Flow
+              © 2025 Leavewords
             </p>
           </div>
         </div>

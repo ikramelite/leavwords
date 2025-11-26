@@ -1,4 +1,4 @@
-# Feedback-Flow API Reference
+# Leavewords API Reference
 
 Backend-only API for exit-intent feedback. All endpoints are listed here with request/response examples so you can build the frontend easily.
 
@@ -11,7 +11,7 @@ Backend-only API for exit-intent feedback. All endpoints are listed here with re
 
 Headers
 - Protected routes: `Authorization: Bearer <token>`
-- Public submit/questions/settings: `x-feedback-flow-key: <site_key or api_key>`
+- Public submit/questions/settings: `x-leavewords-key: <site_key or api_key>`
 
 ---
 
@@ -23,7 +23,7 @@ Create an account.
 Request
 ```json
 {
-  "email": "demo@feedback-flow.test",
+  "email": "demo@leavewords.test",
   "password": "Password123!",
   "name": "Demo User"
 }
@@ -35,7 +35,7 @@ Response
   "token": "<JWT>",
   "user": {
     "id": "<uuid>",
-    "email": "demo@feedback-flow.test",
+    "email": "demo@leavewords.test",
     "name": "Demo User",
     "api_key": "<uuid>",
     "site_key": "<uuid>"
@@ -47,7 +47,7 @@ Curl
 ```bash
 curl -X POST http://localhost:3000/api/auth/signup \
   -H "Content-Type: application/json" \
-  -d '{"email":"demo@feedback-flow.test","password":"Password123!","name":"Demo User"}'
+  -d '{"email":"demo@leavewords.test","password":"Password123!","name":"Demo User"}'
 ```
 
 ### POST /api/auth/login
@@ -55,7 +55,7 @@ Login and get a JWT.
 
 Request
 ```json
-{ "email": "demo@feedback-flow.test", "password": "Password123!" }
+{ "email": "demo@leavewords.test", "password": "Password123!" }
 ```
 
 Response: same shape as signup.
@@ -97,7 +97,7 @@ Notes
 
 ## Public Content APIs (No JWT)
 
-Headers for these: `x-feedback-flow-key: <site_key or api_key>`
+Headers for these: `x-leavewords-key: <site_key or api_key>`
 
 ### GET /api/public/questions
 Returns active questions for the key owner.
@@ -111,7 +111,7 @@ Response
 
 Curl
 ```bash
-curl -H "x-feedback-flow-key: <SITE_OR_API_KEY>" \
+curl -H "x-leavewords-key: <SITE_OR_API_KEY>" \
   http://localhost:3000/api/public/questions
 ```
 
@@ -130,7 +130,7 @@ Response
 
 Curl
 ```bash
-curl -H "x-feedback-flow-key: <SITE_OR_API_KEY>" \
+curl -H "x-leavewords-key: <SITE_OR_API_KEY>" \
   http://localhost:3000/api/public/settings
 ```
 
@@ -139,7 +139,7 @@ Submit feedback (public, rate-limited, domain-validated in production).
 
 Headers
 - `Content-Type: application/json`
-- `x-feedback-flow-key: <SITE_OR_API_KEY>`
+- `x-leavewords-key: <SITE_OR_API_KEY>`
 
 Request
 ```json
@@ -166,7 +166,7 @@ Curl
 ```bash
 curl -X POST http://localhost:3000/api/feedback \
   -H "Content-Type: application/json" \
-  -H "x-feedback-flow-key: <SITE_OR_API_KEY>" \
+  -H "x-leavewords-key: <SITE_OR_API_KEY>" \
   -d '{"content":"Selected: Price is high","page_url":"https://example.com/product","selected_questions":["Price is high"]}'
 ```
 
@@ -328,7 +328,7 @@ Request
 
 Response
 ```json
-{ "url": "https://<supabase>/storage/v1/object/public/feedback-flow-logos/<user>/<uuid>.png" }
+{ "url": "https://<supabase>/storage/v1/object/public/leavewords-logos/<user>/<uuid>.png" }
 ```
 
 ### DELETE /api/upload/logo
@@ -336,7 +336,7 @@ Delete a previously uploaded logo by public URL.
 
 Request
 ```json
-{ "logoUrl": "https://.../feedback-flow-logos/<user>/<file>.png" }
+{ "logoUrl": "https://.../leavewords-logos/<user>/<file>.png" }
 ```
 
 Response
@@ -370,7 +370,7 @@ Response
 ```bash
 TOKEN=$(curl -s -X POST http://localhost:3000/api/auth/login \
   -H "Content-Type: application/json" \
-  -d '{"email":"demo@feedback-flow.test","password":"Password123!"}' | jq -r .token)
+  -d '{"email":"demo@leavewords.test","password":"Password123!"}' | jq -r .token)
 ```
 
 2) Create a question

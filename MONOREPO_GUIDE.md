@@ -1,13 +1,13 @@
-# 📦 Feedback-Flow Monorepo Guide
+# 📦 Leavewords Monorepo Guide
 
-Complete guide for working with the Feedback-Flow monorepo containing both backend (Node.js + Express) and frontend (React + Vite).
+Complete guide for working with the Leavewords monorepo containing both backend (Node.js + Express) and frontend (React + Vite).
 
 ---
 
 ## 🏗️ Project Structure
 
 ```
-feedback-flow/
+leavewords/
 ├── frontend/                # React + Vite frontend
 │   ├── src/
 │   ├── public/
@@ -39,7 +39,7 @@ feedback-flow/
 ```bash
 # Clone the repository
 git clone <your-repo-url>
-cd feedback-flow
+cd leavewords
 
 # Install all dependencies (backend + frontend)
 npm run install:all
@@ -79,7 +79,7 @@ npm run seed
 ```
 
 Creates demo account:
-- Email: `demo@feedback-flow.test`
+- Email: `demo@leavewords.test`
 - Password: `Password123!`
 
 ### 5. Run Development Servers

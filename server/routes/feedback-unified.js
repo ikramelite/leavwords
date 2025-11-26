@@ -50,7 +50,7 @@ function isLocalDevOrigin(origin) {
 }
 
 async function handlePublicSubmission(req, res) {
-  const apiKey = req.headers['x-feedback-flow-key'];
+  const apiKey = req.headers['x-leavewords-key'];
   const skipDomainCheck = (process.env.NODE_ENV || '').toLowerCase() !== 'production' || String(process.env.DOMAIN_CHECK_OFF).toLowerCase() === 'true';
 
   if (!apiKey) {

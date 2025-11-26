@@ -1,6 +1,6 @@
 # 🚀 Frontend Setup Guide
 
-Complete guide to set up and run the Feedback-Flow React frontend.
+Complete guide to set up and run the Leavewords React frontend.
 
 ---
 

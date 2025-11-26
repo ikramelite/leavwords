@@ -71,13 +71,6 @@ export function Login() {
         transition={{ duration: 0.5 }}
         className="w-full max-w-md"
       >
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-            Feedback-Flow
-          </h1>
-          <p className="text-muted-foreground mt-2">Welcome back to your dashboard</p>
-        </div>
-
         <Card>
           <CardHeader>
             <CardTitle>Login</CardTitle>
