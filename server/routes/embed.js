@@ -102,7 +102,7 @@ router.get('/:site_key.js', async (req, res) => {
     }
   }
 
-  // Preload iframe on page load (hidden)
+  // Preload iframe after page is idle (doesn't block main page load)
   function preloadIframe() {
     // Create overlay (hidden)
     const overlay = document.createElement('div');
@@ -117,9 +117,10 @@ router.get('/:site_key.js', async (req, res) => {
       justify-content: center;
     \`;
 
-    // Create iframe
+    // Create iframe with loading="lazy" for deferred loading
     iframe = document.createElement('iframe');
     iframe.src = EMBED_URL;
+    iframe.loading = 'lazy';  // Hint browser to defer loading
     iframe.style.cssText = \`
       background: white;
       border: none;

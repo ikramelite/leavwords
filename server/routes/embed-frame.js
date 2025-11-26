@@ -75,7 +75,7 @@ router.get('/', async (req, res) => {
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: '${design.fontFamily}', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      padding: 40px 32px 32px;
+      padding: 28px 24px 24px;                /* Reduced padding for tighter layout */
       background: ${design.backgroundColor};
       color: ${design.textColor};
       max-width: 100%;
@@ -109,19 +109,30 @@ router.get('/', async (req, res) => {
     .questions-container {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 10px;                              /* Reduced spacing between options */
       margin-bottom: 8px;
     }
+    /* 
+     * Question wrapper - Creates a card-like border around each option
+     * Pill-shaped style with rounded corners
+     */
     .question-wrapper {
-      background: transparent;
-      border: none;
-      padding: 0;
-      transition: none;
-      cursor: pointer;
+      background: #ffffff;                    /* White background for the card */
+      border: 1px solid #9CA3AF;              /* More visible gray border */
+      border-radius: 30px;                    /* Rounded pill shape */
+      padding: 16px 18px;                     /* Inner spacing for breathing room */
+      cursor: pointer;                        /* Indicates clickable area */
     }
+    
+    /* Hover state - subtle shadow only, no border color change */
     .question-wrapper:hover {
-      background: transparent;
-      border: none;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); /* Subtle shadow for depth */
+    }
+    
+    /* Active/selected state - when checkbox inside is checked */
+    .question-wrapper:has(input:checked) {
+      border-color: ${design.primaryColor};   /* Primary color border when selected */
+      background: ${design.primaryColor}08;   /* Very light tint of primary color */
     }
     label {
       display: flex;
@@ -130,18 +141,18 @@ router.get('/', async (req, res) => {
       cursor: pointer;
       font-size: 18px;
       color: ${design.textColor};
-      font-weight: 500;
+      font-weight: 400;                       /* Normal weight for options text */
       line-height: 1.5;
       font-family: '${design.fontFamily}', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
+    /* Checkbox styling - sized appropriately for the card layout */
     input[type="checkbox"] {
       width: 24px;
       height: 24px;
       cursor: pointer;
-      accent-color: ${design.primaryColor};
-      flex-shrink: 0;
-      margin-top: 9px;
-
+      accent-color: ${design.primaryColor};   /* Matches primary color when checked */
+      flex-shrink: 0;                         /* Prevents checkbox from shrinking */
+      margin-top: 2px;                        /* Aligns checkbox with first line of text */
       border-radius: 4px;
     }
     .label-text {
@@ -314,7 +325,7 @@ router.get('/', async (req, res) => {
         gap: 14px;
       }
       .questions-container {
-        gap: 14px;
+        gap: 8px;                             /* Reduced spacing on mobile */
         margin-bottom: 6px;
       }
       label {
@@ -324,7 +335,12 @@ router.get('/', async (req, res) => {
       input[type="checkbox"] {
         width: 20px;
         height: 20px;
-        margin-top: 7px;
+        margin-top: 2px;                      /* Align with text in card */
+      }
+      /* Slightly smaller padding on mobile for the bordered cards */
+      .question-wrapper {
+        padding: 14px 16px;
+        border-radius: 30px;                  /* Keep pill shape on mobile */
       }
       .textarea-label {
         font-size: 18px;
@@ -373,7 +389,7 @@ router.get('/', async (req, res) => {
         gap: 12px;
       }
       .questions-container {
-        gap: 12px;
+        gap: 8px;                             /* Reduced spacing on small screens */
       }
       label {
         font-size: 16px;
@@ -382,6 +398,12 @@ router.get('/', async (req, res) => {
       input[type="checkbox"] {
         width: 18px;
         height: 18px;
+        margin-top: 1px;                      /* Fine-tune alignment for small screens */
+      }
+      /* Compact padding for extra small screens */
+      .question-wrapper {
+        padding: 12px 14px;
+        border-radius: 30px;                  /* Keep pill shape on small screens */
       }
       .textarea-label {
         font-size: 16px;
@@ -428,7 +450,7 @@ router.get('/', async (req, res) => {
         gap: 10px;
       }
       .questions-container {
-        gap: 10px;
+        gap: 8px;                             /* Reduced spacing in landscape */
       }
       label {
         font-size: 18px;
