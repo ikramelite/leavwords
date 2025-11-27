@@ -22,9 +22,6 @@ import {
   X,
   Check,
   ChevronDown,
-  Copy,
-  Settings,
-  LineChart,
   Clock,
   Cpu,
   Twitter,
@@ -35,72 +32,19 @@ import {
   MessageSquare,
   Layers,
   Rocket,
-  Menu,
 } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { BASE_PLANS, getDisplayPrice, getYearlySavings } from '@/lib/plans'
+import { FEATURE_BENEFITS } from '@/data/marketingContent'
+import { MarketingNav } from '@/components/MarketingNav'
+import { PricingTable } from '@/components/marketing/PricingTable'
 
 const stats = [
   { value: '2.5M+', label: 'Feedbacks Captured' },
   { value: '15,000+', label: 'Active Websites' },
   { value: '35%', label: 'Avg. Conversion Boost' },
   { value: '0ms', label: 'Display Delay' },
-]
-
-const benefits = [
-  {
-    icon: TrendingUp,
-    title: 'Recover 35% More Conversions',
-    description: 'Understand exactly why visitors leave and fix the friction points. Our customers see an average 35% increase in conversions within 30 days.',
-  },
-  {
-    icon: MousePointerClick,
-    title: 'Catch Them at the Perfect Moment',
-    description: 'Exit-intent technology detects the exact millisecond a visitor is about to leave. No annoying interruptions, just perfect timing.',
-  },
-  {
-    icon: Eye,
-    title: 'See What Analytics Can\'t Tell You',
-    description: 'Google Analytics shows WHAT happened. We show WHY. Real feedback from real people in their own words.',
-  },
-  {
-    icon: Sparkles,
-    title: 'Make It 100% Yours',
-    description: 'Upload your logo, match your brand colors, choose from 1400+ Google Fonts, or add custom CSS. It looks like it was built by your team.',
-  },
-  {
-    icon: Zap,
-    title: 'Install in 60 Seconds',
-    description: 'One line of code. That\'s it. No complex setup, no developer needed. Copy, paste, and you\'re live.',
-  },
-  {
-    icon: BarChart3,
-    title: 'Beautiful Insights Dashboard',
-    description: 'Real-time analytics, trend charts, sentiment analysis, and exportable reports. All the insights you need in one place.',
-  },
-]
-
-const howItWorks = [
-  {
-    step: '01',
-    title: 'Add One Line of Code',
-    description: 'Copy the embed script from your dashboard and paste it before the closing </body> tag. Works with any website platform.',
-    code: '<script src="https://cdn.leavewords.com/embed.js" data-site-key="your-key"></script>',
-  },
-  {
-    step: '02',
-    title: 'Customize Your Popup',
-    description: 'Design your questions, upload your logo, pick your colors. Make it perfectly match your brand in minutes, not hours.',
-    features: ['Drag-and-drop question builder', 'Live preview', 'Custom CSS support'],
-  },
-  {
-    step: '03',
-    title: 'Watch Insights Roll In',
-    description: 'As visitors interact with your popup, data flows into your analytics dashboard. Track trends, export reports, and take action.',
-    features: ['Real-time analytics', 'Sentiment tracking', 'CSV export'],
-  },
 ]
 
 const comparison = {
@@ -171,6 +115,12 @@ const chunkTestimonials = (items, chunkSize) => {
 
 const testimonialRows = chunkTestimonials(testimonials, 3).slice(0, 2)
 
+const marketingNavLinks = [
+  { label: 'Home', to: '/' },
+  { label: 'Features', to: '/features' },
+  { label: 'Pricing', to: '/pricing' },
+]
+
 const faqs = [
   {
     question: 'How does exit-intent detection work?',
@@ -234,184 +184,9 @@ const useCases = [
 ]
 
 // Pricing Table Component
-function PricingTable() {
-  const [billingCycle, setBillingCycle] = useState('monthly')
-
-  const isYearly = billingCycle === 'yearly'
-  const discount = 0.15 // 15% discount
-
-  // Use shared BASE_PLANS so marketing pricing never drifts from the actual product plans.
-  const plans = BASE_PLANS.map((plan) => {
-    if (plan.tier === 'free') {
-      return { ...plan, cta: 'Get Started Free', popular: false }
-    }
-    if (plan.tier === 'standard') {
-      return { ...plan, cta: 'Start Free Trial', popular: true }
-    }
-    return { ...plan, cta: 'Contact Sales', popular: false }
-  })
-
-  return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true }}
-        className="text-center mb-16"
-      >
-        <div className="inline-block px-4 py-1.5 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 text-sm font-semibold mb-4">
-          PRICING
-        </div>
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold">
-          Simple, Transparent Pricing
-        </h2>
-        <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto mt-4">
-          Choose the perfect plan for your business. All plans include our core features.
-        </p>
-      </motion.div>
-
-      {/* Billing Toggle */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.1 }}
-        viewport={{ once: true }}
-        className="flex justify-center mb-12"
-      >
-        <div className="inline-flex items-center space-x-4 bg-background border border-border rounded-full p-1">
-          <button
-            onClick={() => setBillingCycle('monthly')}
-            className={`px-6 py-2 rounded-full text-sm font-medium transition-all ${
-              !isYearly
-                ? 'bg-primary text-primary-foreground shadow-sm'
-                : 'text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            Monthly
-          </button>
-          <button
-            onClick={() => setBillingCycle('yearly')}
-            className={`px-6 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-2 ${
-              isYearly
-                ? 'bg-primary text-primary-foreground shadow-sm'
-                : 'text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            Yearly
-            {isYearly && (
-              <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100">
-                Save 15%
-              </span>
-            )}
-          </button>
-        </div>
-      </motion.div>
-
-      {/* Pricing Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-6 max-w-6xl mx-auto">
-        {plans.map((plan, index) => (
-          <motion.div
-            key={plan.name}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: index * 0.1 + 0.2 }}
-            viewport={{ once: true }}
-            className="relative"
-          >
-            {plan.popular && (
-              <div className="absolute -top-4 left-0 right-0 flex justify-center z-10">
-                <div className="inline-flex items-center gap-1 px-4 py-1 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-sm font-semibold shadow-lg">
-                  <Zap className="h-4 w-4" />
-                  Most Popular
-                </div>
-              </div>
-            )}
-            <Card
-              className={`h-full flex flex-col ${
-                plan.popular
-                  ? 'border-primary shadow-xl lg:scale-[1.02] relative'
-                  : 'hover:shadow-lg transition-shadow'
-              }`}
-            >
-              <CardHeader className="text-center pb-6">
-                <CardTitle className="text-xl md:text-2xl mb-2">{plan.name}</CardTitle>
-                <CardDescription className="text-sm md:text-base mb-4">
-                  {plan.description}
-                </CardDescription>
-                <div className="space-y-1">
-                  <div className="flex items-baseline justify-center gap-1">
-                    <span className="text-4xl md:text-5xl font-bold tracking-tight">
-                      {getDisplayPrice(plan, { isYearly, discount })}
-                    </span>
-                    {plan.monthlyPrice > 0 && (
-                      <span className="text-sm md:text-base text-muted-foreground">/month</span>
-                    )}
-                  </div>
-                  {isYearly && plan.monthlyPrice > 0 && (
-                    <p className="text-sm text-green-600 dark:text-green-400 font-medium">
-                      {getYearlySavings(plan, { discount })}
-                    </p>
-                  )}
-                  {isYearly && plan.monthlyPrice > 0 && (
-                    <p className="text-xs text-muted-foreground">
-                      Billed ${(plan.monthlyPrice * 12 * (1 - (isYearly ? discount : 0))).toFixed(2)} annually
-                    </p>
-                  )}
-                </div>
-              </CardHeader>
-              <CardContent className="flex-1 flex flex-col px-4 md:px-6">
-                <ul className="space-y-2.5 md:space-y-3 mb-6 flex-1">
-                  {plan.features.map((feature, i) => (
-                    <li key={i} className="flex items-start gap-2 md:gap-3">
-                      {feature.included ? (
-                        <Check className="h-4 w-4 md:h-5 md:w-5 text-green-600 dark:text-green-400 flex-shrink-0 mt-0.5" />
-                      ) : (
-                        <X className="h-4 w-4 md:h-5 md:w-5 text-muted-foreground/40 flex-shrink-0 mt-0.5" />
-                      )}
-                      <span
-                        className={`text-sm md:text-base ${
-                          feature.included
-                            ? 'text-foreground'
-                            : 'text-muted-foreground/60 line-through'
-                        }`}
-                      >
-                        {feature.text}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                <Link to="/signup" className="block">
-                  <Button
-                    className="w-full"
-                    variant={plan.popular ? 'default' : 'outline'}
-                    size="lg"
-                  >
-                    {plan.cta}
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </Link>
-              </CardContent>
-            </Card>
-          </motion.div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
 export function Landing() {
-  const [copiedCode, setCopiedCode] = useState(false)
   const [openFaqIndex, setOpenFaqIndex] = useState(null)
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [showScrollTop, setShowScrollTop] = useState(false)
-
-  const handleCopyCode = () => {
-    navigator.clipboard.writeText('<script src="https://cdn.leavewords.com/embed.js" data-site-key="your-key"></script>')
-    setCopiedCode(true)
-    setTimeout(() => setCopiedCode(false), 2000)
-  }
 
   useEffect(() => {
     const handleScroll = () => {
@@ -428,97 +203,7 @@ export function Landing() {
 
   return (
     <div className="min-h-screen">
-      {/* Navigation */}
-      <nav className="sticky top-0 z-50 border-b border-border/40 backdrop-blur-md bg-background/80">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex justify-between items-center h-16">
-            {/* Logo */}
-              <div className="flex items-center space-x-2">
-              <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center">
-                <Target className="h-5 w-5 text-white" />
-              </div>
-              <span className="text-lg sm:text-xl font-bold">Leavewords</span>
-            </div>
-
-            {/* Desktop Menu */}
-            <div className="hidden md:flex items-center space-x-8">
-              <a href="#features" className="text-sm font-medium hover:text-primary transition-colors">Features</a>
-              <a href="#how-it-works" className="text-sm font-medium hover:text-primary transition-colors">How It Works</a>
-              <a href="#pricing" className="text-sm font-medium hover:text-primary transition-colors">Pricing</a>
-              <a href="#faq" className="text-sm font-medium hover:text-primary transition-colors">FAQ</a>
-            </div>
-
-            {/* Desktop Auth Buttons */}
-            <div className="hidden md:flex items-center space-x-4">
-                <Link to="/login">
-                  <Button variant="ghost">Login</Button>
-                </Link>
-                <Link to="/signup">
-                <Button>Get Started Free</Button>
-                </Link>
-            </div>
-
-            {/* Mobile Menu Button */}
-            <button
-              className="md:hidden p-2 hover:bg-accent rounded-lg transition-colors"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle menu"
-            >
-              <Menu className="h-6 w-6" />
-            </button>
-          </div>
-
-          {/* Mobile Menu */}
-          {mobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              className="md:hidden py-4 border-t border-border/40"
-            >
-              <div className="flex flex-col space-y-4">
-                <a 
-                  href="#features" 
-                  className="text-sm font-medium hover:text-primary transition-colors px-4 py-2"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  Features
-                </a>
-                <a 
-                  href="#how-it-works" 
-                  className="text-sm font-medium hover:text-primary transition-colors px-4 py-2"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  How It Works
-                </a>
-                <a 
-                  href="#pricing" 
-                  className="text-sm font-medium hover:text-primary transition-colors px-4 py-2"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  Pricing
-                </a>
-                <a 
-                  href="#faq" 
-                  className="text-sm font-medium hover:text-primary transition-colors px-4 py-2"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  FAQ
-                </a>
-                <div className="flex flex-col space-y-2 px-4 pt-2">
-                  <Link to="/login" onClick={() => setMobileMenuOpen(false)}>
-                    <Button variant="ghost" className="w-full">Login</Button>
-                  </Link>
-                  <Link to="/signup" onClick={() => setMobileMenuOpen(false)}>
-                    <Button className="w-full">Get Started</Button>
-                  </Link>
-                </div>
-              </div>
-            </motion.div>
-          )}
-          </div>
-        </nav>
-
+      <MarketingNav links={marketingNavLinks} />
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
         {/* Premium graph paper background with soft fade */}
@@ -728,7 +413,7 @@ export function Landing() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {benefits.map((benefit, index) => (
+            {FEATURE_BENEFITS.map((benefit, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
@@ -750,109 +435,6 @@ export function Landing() {
               </motion.div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* How It Works Section */}
-      <section id="how-it-works" className="py-16 sm:py-24 bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-slate-900 dark:to-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-20">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-            >
-              <div className="inline-block px-4 py-1.5 rounded-full bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 text-sm font-semibold mb-4">
-                HOW IT WORKS
-              </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold">
-                How It Works
-              </h2>
-              <p className="mt-4 text-lg sm:text-xl text-muted-foreground">
-                From installation to insights in just 3 simple steps
-              </p>
-            </motion.div>
-          </div>
-
-          <div className="space-y-16">
-            {howItWorks.map((step, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.2 }}
-                viewport={{ once: true }}
-                className={`flex flex-col ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-12 items-center`}
-              >
-                <div className="flex-1">
-                  <div className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-bold mb-4">
-                    STEP {step.step}
-                  </div>
-                  <h3 className="text-2xl sm:text-3xl font-bold mb-4">{step.title}</h3>
-                  <p className="text-lg text-muted-foreground mb-6">{step.description}</p>
-                  
-                  {step.features && (
-                    <ul className="space-y-3">
-                      {step.features.map((feature, i) => (
-                        <li key={i} className="flex items-center text-base">
-                          <CheckCircle2 className="h-5 w-5 text-green-600 mr-3 flex-shrink-0" />
-                          <span>{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-
-                <div className="flex-1 w-full">
-                  <Card className="p-6 bg-white dark:bg-slate-950">
-                    {step.code ? (
-                      <div className="relative">
-                        <pre className="bg-slate-900 dark:bg-slate-950 text-green-400 p-6 rounded-lg overflow-x-auto text-sm">
-                          <code>{step.code}</code>
-                        </pre>
-                        <Button
-                          size="sm"
-                          variant="secondary"
-                          className="absolute top-4 right-4"
-                          onClick={handleCopyCode}
-                        >
-                          {copiedCode ? <Check className="h-4 w-4 mr-2" /> : <Copy className="h-4 w-4 mr-2" />}
-                          {copiedCode ? 'Copied!' : 'Copy'}
-                        </Button>
-                      </div>
-                    ) : (
-                      <div className="bg-gradient-to-br from-blue-100 to-indigo-100 dark:from-blue-950 dark:to-indigo-950 p-12 rounded-lg flex items-center justify-center min-h-[250px]">
-                        <div className="text-center">
-                          {index === 1 ? (
-                            <Settings className="h-20 w-20 text-primary mx-auto mb-4" />
-                          ) : (
-                            <LineChart className="h-20 w-20 text-primary mx-auto mb-4" />
-                          )}
-                          <p className="text-muted-foreground">Visual dashboard preview</p>
-                        </div>
-                      </div>
-                    )}
-                  </Card>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mt-16"
-          >
-            <Link to="/signup">
-              <Button size="lg" className="text-lg px-8">
-                Get Started in 60 Seconds
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
-          </motion.div>
         </div>
       </section>
 

@@ -1,263 +1,143 @@
-import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Check, X, Zap, ArrowRight } from 'lucide-react'
+import { Check, ShieldCheck, Quote, Star } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { billing } from '@/lib/api'
-import { BASE_PLANS, getDisplayPrice, getYearlySavings } from '@/lib/plans'
+import { MarketingNav } from '@/components/MarketingNav'
+import { PricingTable } from '@/components/marketing/PricingTable'
+
+const navLinks = [
+  { label: 'Home', to: '/' },
+  { label: 'Features', to: '/features' },
+  { label: 'Pricing', to: '/pricing' },
+]
+
+const proofPills = [
+  { label: 'Average ROI payback', value: '14 days' },
+  { label: 'Live response lift', value: '+35%' },
+  { label: 'Support reply time', value: '2 min avg' },
+]
+
+const testimonials = [
+  {
+    quote:
+      'We recovered 127 buyers in month one. The pricing more than paid for itself before our free trial ended.',
+    name: 'Sarah Mitchell',
+    role: 'Head of Growth, TechStart',
+  },
+  {
+    quote: 'The Standard plan is a no-brainer. The insights deck basically writes our weekly roadmap.',
+    name: 'David Park',
+    role: 'Growth Lead, FunnelFox',
+  },
+]
+
+const pricingFaqs = [
+  {
+    question: 'Can I switch plans later?',
+    answer:
+      'Absolutely. Upgrade or downgrade in seconds. We prorate billing so you only pay for what you actually use.',
+  },
+  {
+    question: 'Do I need a credit card for the free plan?',
+    answer: 'No card required. Start capturing feedback instantly and upgrade only when you need more volume.',
+  },
+  {
+    question: 'What happens if I hit my response limit?',
+    answer:
+      'Your popups keep running. We simply pause new responses from displaying in the dashboard until you upgrade.',
+  },
+  {
+    question: 'Is there a contract or setup fee?',
+    answer: 'No contracts, no hidden fees. Month-to-month with optional discounts for annual commitments.',
+  },
+]
 
 export function Pricing() {
-  const [billingCycle, setBillingCycle] = useState('monthly')
-  const navigate = useNavigate()
-
-  const isYearly = billingCycle === 'yearly'
-  const discount = 0.15 // 15% discount
-
-  // Map shared base plan config into view-specific props (CTA, popularity, currentPlan).
-  const plans = BASE_PLANS.map((plan) => {
-    if (plan.tier === 'free') {
-      return { ...plan, cta: 'Current Plan', popular: false, currentPlan: true }
-    }
-    if (plan.tier === 'standard') {
-      return { ...plan, cta: 'Upgrade to Standard', popular: true, currentPlan: false }
-    }
-    // business tier
-    return { ...plan, cta: 'Upgrade to Business', popular: false, currentPlan: false }
-  })
-
-  const handleCTA = async (plan) => {
-    if (plan.currentPlan) {
-      return
-    }
-    const selectedPlan = plan.name.toLowerCase() // 'standard' | 'business'
-    const interval = isYearly ? 'yearly' : 'monthly'
-    try {
-      const { url } = await billing.createCheckout({ plan: selectedPlan, interval })
-      if (url) {
-        window.location.href = url
-      }
-    } catch (_) {
-      // noop: optionally handle error UI
-    }
-  }
-
   return (
-    <div className="space-y-8">
-      {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="text-center"
-      >
-        <h1 className="text-3xl md:text-4xl font-bold">Upgrade Your Plan</h1>
-        <p className="text-muted-foreground mt-2 text-sm md:text-base">
-          Choose the perfect plan for your business. All plans include our core features.
-        </p>
-      </motion.div>
-
-      {/* Billing Toggle */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.1 }}
-        className="flex justify-center"
-      >
-        <div className="inline-flex items-center space-x-4 bg-background border border-border rounded-full p-1">
-          <button
-            onClick={() => setBillingCycle('monthly')}
-            className={`px-6 py-2 rounded-full text-sm font-medium transition-all ${
-              !isYearly
-                ? 'bg-primary text-primary-foreground shadow-sm'
-                : 'text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            Monthly
-          </button>
-          <button
-            onClick={() => setBillingCycle('yearly')}
-            className={`px-6 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-2 ${
-              isYearly
-                ? 'bg-primary text-primary-foreground shadow-sm'
-                : 'text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            Yearly
-            {isYearly && (
-              <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100">
-                Save 15%
-              </span>
-            )}
-          </button>
-        </div>
-      </motion.div>
-
-      {/* Pricing Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-6 px-4 md:px-6 lg:px-0 max-w-6xl mx-auto">
-        {plans.map((plan, index) => (
-          <motion.div
-            key={plan.name}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: index * 0.1 + 0.2 }}
-            className="relative"
-          >
-            {plan.popular && (
-              <div className="absolute -top-4 left-0 right-0 flex justify-center z-10">
-                <div className="inline-flex items-center gap-1 px-4 py-1 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-sm font-semibold shadow-lg">
-                  <Zap className="h-4 w-4" />
-                  Most Popular
-                </div>
-              </div>
-            )}
-            <Card
-              className={`h-full flex flex-col ${
-                plan.popular
-                  ? 'border-primary shadow-xl lg:scale-[1.02] relative'
-                  : 'hover:shadow-lg transition-shadow'
-              }`}
-            >
-              <CardHeader className="text-center pb-6">
-                <CardTitle className="text-xl md:text-2xl mb-2">{plan.name}</CardTitle>
-                <CardDescription className="text-sm md:text-base mb-4">
-                  {plan.description}
-                </CardDescription>
-                <div className="space-y-1">
-                  <div className="flex items-baseline justify-center gap-1">
-                    <span className="text-4xl md:text-5xl font-bold tracking-tight">
-                      {getDisplayPrice(plan, { isYearly, discount })}
-                    </span>
-                    {plan.monthlyPrice > 0 && (
-                      <span className="text-sm md:text-base text-muted-foreground">/month</span>
-                    )}
-                  </div>
-                  {isYearly && plan.monthlyPrice > 0 && (
-                    <p className="text-sm text-green-600 dark:text-green-400 font-medium">
-                      {getYearlySavings(plan, { discount })}
-                    </p>
-                  )}
-                  {isYearly && plan.monthlyPrice > 0 && (
-                    <p className="text-xs text-muted-foreground">
-                      {/* For display we recompute yearly from monthly to keep a single source of truth */}
-                      Billed ${(plan.monthlyPrice * 12 * (1 - (isYearly ? discount : 0))).toFixed(2)} annually
-                    </p>
-                  )}
-                </div>
-              </CardHeader>
-              <CardContent className="flex-1 flex flex-col px-4 md:px-6">
-                <ul className="space-y-2.5 md:space-y-3 mb-6 flex-1">
-                  {plan.features.map((feature, i) => (
-                    <li key={i} className="flex items-start gap-2 md:gap-3">
-                      {feature.included ? (
-                        <Check className="h-4 w-4 md:h-5 md:w-5 text-green-600 dark:text-green-400 flex-shrink-0 mt-0.5" />
-                      ) : (
-                        <X className="h-4 w-4 md:h-5 md:w-5 text-muted-foreground/40 flex-shrink-0 mt-0.5" />
-                      )}
-                      <span
-                        className={`text-sm md:text-base ${
-                          feature.included
-                            ? 'text-foreground'
-                            : 'text-muted-foreground/60 line-through'
-                        }`}
-                      >
-                        {feature.text}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                <Button
-                  onClick={() => handleCTA(plan)}
-                  className="w-full"
-                  variant={plan.currentPlan ? 'outline' : plan.popular ? 'default' : 'outline'}
-                  size="lg"
-                  disabled={plan.currentPlan}
-                >
-                  {plan.cta}
-                  {!plan.currentPlan && <ArrowRight className="ml-2 h-4 w-4" />}
+    <div className="min-h-screen bg-background text-foreground">
+      <MarketingNav links={navLinks} />
+      <main>
+        <section className="mx-auto max-w-4xl px-4 py-14 text-center sm:px-6 sm:py-20">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <p className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-100 px-4 py-1 text-sm font-semibold text-blue-700 dark:bg-blue-900/30 dark:text-blue-200">
+              <ShieldCheck className="h-4 w-4" />
+              Pricing that defends conversions
+            </p>
+            <h1 className="mt-6 text-3xl font-bold leading-tight sm:text-5xl">
+              Choose clarity over guesswork. Pay only when feedback pays you back.
+            </h1>
+            <p className="mt-4 text-lg text-muted-foreground">
+              One line of code, instant insights, and psychological triggers that rescue abandoning visitors. Every plan
+              includes exit-intent detection, unlimited questions, and white-label controls.
+            </p>
+            <div className="mt-8 flex justify-center">
+              <Link to="/signup" className="w-full sm:w-auto">
+                <Button size="lg" className="w-full sm:w-auto">
+                  Start free
                 </Button>
-              </CardContent>
-            </Card>
+              </Link>
+            </div>
+            <div className="mt-8 grid gap-4 sm:grid-cols-3">
+              {proofPills.map((pill) => (
+                <div key={pill.label} className="rounded-2xl border border-border/70 p-4 text-center sm:text-left">
+                  <p className="text-xs uppercase tracking-wide text-muted-foreground">{pill.label}</p>
+                  <p className="mt-1 text-xl font-semibold">{pill.value}</p>
+                </div>
+              ))}
+            </div>
           </motion.div>
-        ))}
-      </div>
+        </section>
 
-      {/* FAQ Section */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.6 }}
-        className="mt-12 px-4 md:px-6 lg:px-0 max-w-6xl mx-auto"
-      >
-        <h2 className="text-xl md:text-2xl font-bold mb-6 text-center md:text-left">Frequently Asked Questions</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-base md:text-lg">Can I change plans later?</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground text-sm">
-                Yes! You can upgrade or downgrade your plan at any time. Changes take effect
-                immediately, and we'll prorate any differences.
+        <section className="py-16 sm:py-24 bg-slate-50 dark:bg-slate-900/50">
+          <PricingTable />
+        </section>
+
+        <section className="border-t border-border/60 bg-background py-14 sm:py-16">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6">
+            <div className="text-center">
+              <p className="text-sm font-semibold uppercase tracking-wide text-blue-600 dark:text-blue-300">
+                Pricing FAQ
               </p>
-            </CardContent>
-          </Card>
+              <h2 className="mt-2 text-3xl font-bold">Quick answers before you commit.</h2>
+            </div>
+            <div className="mt-10 grid gap-4 md:grid-cols-2">
+              {pricingFaqs.map((faq) => (
+                <Card key={faq.question} className="border border-border/70">
+                  <CardHeader className="pb-3">
+                    <CardTitle className="text-lg">{faq.question}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground">{faq.answer}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
 
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-base md:text-lg">What happens if I exceed my response limit?</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground text-sm">
-                Your feedback collection will continue, but you'll be prompted to upgrade to
-                access the responses. No data is lost.
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-base md:text-lg">Do you offer refunds?</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground text-sm">
-                Yes, we offer a 30-day money-back guarantee on all paid plans. Contact us for a
-                full refund within 30 days of purchase.
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-base md:text-lg">What payment methods do you accept?</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground text-sm">
-                We accept all major credit cards (Visa, MasterCard, American Express) and process
-                payments securely through Stripe.
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-      </motion.div>
-
-      {/* CTA Section */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.8 }}
-        className="text-center pt-8 md:pt-12 border-t px-4 md:px-6 lg:px-0 max-w-6xl mx-auto"
-      >
-        <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4">Need help choosing?</h2>
-        <p className="text-muted-foreground mb-4 md:mb-6 text-sm md:text-base">
-          Our team is here to help you select the right plan for your needs.
-        </p>
-        <Button size="lg" variant="outline" asChild>
-          <a href="mailto:support@leavewords.com">Contact Sales</a>
-        </Button>
-      </motion.div>
+        <section className="bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 py-16 sm:py-20 text-center text-white">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6">
+            <h2 className="text-4xl sm:text-5xl font-semibold leading-tight">
+              Keep visitors engaged, even when they already decided to leave.
+            </h2>
+            <p className="mt-6 text-lg text-white/85">
+              Launch the Features suite today, watch the first rescued conversion within the hour, and ship your next UX
+              improvement with confidence.
+            </p>
+            <div className="mt-10 flex justify-center">
+              <Link to="/signup">
+                <Button size="lg" className="bg-white text-blue-700 hover:bg-white/90">
+                  Get Started Free
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
   )
 }
+
 
