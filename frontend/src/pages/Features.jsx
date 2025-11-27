@@ -6,12 +6,14 @@ import { ArrowRight, Check, CheckCircle2, Copy, LineChart, Settings } from 'luci
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { MarketingNav } from '@/components/MarketingNav'
+import { MarketingFooter } from '@/components/MarketingFooter'
 import { FEATURE_BENEFITS, HOW_IT_WORKS_STEPS } from '@/data/marketingContent'
 
 const navLinks = [
   { label: 'Home', to: '/' },
   { label: 'Features', to: '/features' },
   { label: 'Pricing', to: '/pricing' },
+  { label: 'FAQ', to: '/faq' },
 ]
 
 const heroStats = [
@@ -211,6 +213,7 @@ export function Features() {
             </div>
           </div>
         </section>
+        <MarketingFooter />
       </main>
     </div>
   )

@@ -8,6 +8,7 @@ const defaultLinks = [
   { label: 'Home', to: '/' },
   { label: 'Features', to: '/features' },
   { label: 'Pricing', to: '/pricing' },
+  { label: 'FAQ', to: '/faq' },
 ]
 
 const normalizePath = (to) => {
@@ -48,9 +49,8 @@ export function MarketingNav({ links = defaultLinks }) {
         key={item.to}
         to={item.to}
         onClick={handleClose}
-        className={`text-sm font-medium transition-colors ${
-          isActive(item.to) ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
-        } ${className}`}
+        className={`text-sm font-medium transition-colors ${isActive(item.to) ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
+          } ${className}`}
       >
         {item.label}
       </Link>

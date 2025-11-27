@@ -38,6 +38,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { FEATURE_BENEFITS } from '@/data/marketingContent'
 import { MarketingNav } from '@/components/MarketingNav'
+import { MarketingFooter } from '@/components/MarketingFooter'
 import { PricingTable } from '@/components/marketing/PricingTable'
 
 const stats = [
@@ -119,6 +120,7 @@ const marketingNavLinks = [
   { label: 'Home', to: '/' },
   { label: 'Features', to: '/features' },
   { label: 'Pricing', to: '/pricing' },
+  { label: 'FAQ', to: '/faq' },
 ]
 
 const faqs = [
@@ -249,7 +251,7 @@ export function Landing() {
             }}
           />
         </div>
-        
+
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 md:py-20">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -268,9 +270,9 @@ export function Landing() {
                 Without Knowing Why
               </span>
             </h1>
-            
+
             <p className="mt-6 text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              Capture feedback at the exact moment visitors are about to leave. Beautiful exit-intent popups 
+              Capture feedback at the exact moment visitors are about to leave. Beautiful exit-intent popups
               with full white-label customization. Understand the "why" behind your bounce rate.
             </p>
 
@@ -337,11 +339,11 @@ export function Landing() {
               </h2>
               <div className="space-y-4 text-lg text-muted-foreground">
                 <p>
-                  Every day, <strong className="text-foreground">70% of your visitors</strong> bounce without taking action. 
+                  Every day, <strong className="text-foreground">70% of your visitors</strong> bounce without taking action.
                   You see them in Google Analytics as numbers. But you have no idea why they left.
                 </p>
                 <p>
-                  Was it the pricing? Confusing navigation? Missing feature? Wrong messaging? 
+                  Was it the pricing? Confusing navigation? Missing feature? Wrong messaging?
                   <strong className="text-foreground"> You're flying blind.</strong>
                 </p>
                 <p className="text-red-600 dark:text-red-400 font-semibold">
@@ -364,7 +366,7 @@ export function Landing() {
               </h2>
               <div className="space-y-4 text-lg text-muted-foreground">
                 <p>
-                  Leavewords detects the exact moment a visitor is about to leave and displays 
+                  Leavewords detects the exact moment a visitor is about to leave and displays
                   a beautiful, non-intrusive popup asking why.
                 </p>
                 <p>
@@ -628,9 +630,9 @@ export function Landing() {
               <h2 className="text-3xl sm:text-4xl font-bold">
                 Loved by Thousands of Businesses
               </h2>
-            <p className="mt-4 text-lg text-muted-foreground">
+              <p className="mt-4 text-lg text-muted-foreground">
                 Here's what our customers have to say
-            </p>
+              </p>
             </motion.div>
           </div>
 
@@ -716,10 +718,9 @@ export function Landing() {
                 transition={{ duration: 0.4, delay: index * 0.05 }}
                 viewport={{ once: true }}
               >
-                <Card 
-                  className={`cursor-pointer hover:shadow-lg hover:border-blue-200 dark:hover:border-blue-800 transition-all border-2 ${
-                    openFaqIndex === index ? 'border-blue-500 dark:border-blue-600 shadow-lg' : ''
-                  }`}
+                <Card
+                  className={`cursor-pointer hover:shadow-lg hover:border-blue-200 dark:hover:border-blue-800 transition-all border-2 ${openFaqIndex === index ? 'border-blue-500 dark:border-blue-600 shadow-lg' : ''
+                    }`}
                   onClick={() => setOpenFaqIndex(openFaqIndex === index ? null : index)}
                 >
                   <CardHeader className="pb-4">
@@ -727,10 +728,9 @@ export function Landing() {
                       <CardTitle className="text-lg font-bold text-left">
                         {faq.question}
                       </CardTitle>
-                      <ChevronDown 
-                        className={`h-5 w-5 text-blue-600 dark:text-blue-400 transition-transform flex-shrink-0 ${
-                          openFaqIndex === index ? 'rotate-180' : ''
-                        }`}
+                      <ChevronDown
+                        className={`h-5 w-5 text-blue-600 dark:text-blue-400 transition-transform flex-shrink-0 ${openFaqIndex === index ? 'rotate-180' : ''
+                          }`}
                       />
                     </div>
                     {openFaqIndex === index && (
@@ -800,61 +800,7 @@ export function Landing() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-            {/* Left Side - Links */}
-            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-              <Link to="/privacy-policy" className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors whitespace-nowrap">
-                Privacy & Policy
-              </Link>
-              <Link to="/terms-and-conditions" className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors whitespace-nowrap">
-                Terms & Conditions
-              </Link>
-              <Link to="/refund-policy" className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors whitespace-nowrap">
-                Refund Policy
-              </Link>
-            </div>
-
-            {/* Center - Copyright */}
-            <div className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 order-last md:order-none text-center">
-              © 2025, Leavewords, All Rights Reserved.
-            </div>
-
-            {/* Right Side - Social Icons */}
-            <div className="flex items-center gap-2 sm:gap-3">
-              <a 
-                href="#" 
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 flex items-center justify-center hover:border-slate-400 dark:hover:border-slate-600 hover:shadow-md transition-all"
-                aria-label="Twitter"
-              >
-                <Twitter className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-slate-600 dark:text-slate-400" />
-              </a>
-              <a 
-                href="#" 
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 flex items-center justify-center hover:border-slate-400 dark:hover:border-slate-600 hover:shadow-md transition-all"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-slate-600 dark:text-slate-400" />
-              </a>
-              <a 
-                href="#" 
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 flex items-center justify-center hover:border-slate-400 dark:hover:border-slate-600 hover:shadow-md transition-all"
-                aria-label="Facebook"
-              >
-                <Facebook className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-slate-600 dark:text-slate-400" />
-              </a>
-              <a 
-                href="#" 
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 flex items-center justify-center hover:border-slate-400 dark:hover:border-slate-600 hover:shadow-md transition-all"
-                aria-label="Instagram"
-              >
-                <Instagram className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-slate-600 dark:text-slate-400" />
-              </a>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <MarketingFooter />
       {showScrollTop && (
         <button
           type="button"

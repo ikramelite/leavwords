@@ -5,12 +5,14 @@ import { Check, ShieldCheck, Quote, Star } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { MarketingNav } from '@/components/MarketingNav'
+import { MarketingFooter } from '@/components/MarketingFooter'
 import { PricingTable } from '@/components/marketing/PricingTable'
 
 const navLinks = [
   { label: 'Home', to: '/' },
   { label: 'Features', to: '/features' },
   { label: 'Pricing', to: '/pricing' },
+  { label: 'FAQ', to: '/faq' },
 ]
 
 const proofPills = [
@@ -135,6 +137,7 @@ export function Pricing() {
             </div>
           </div>
         </section>
+        <MarketingFooter />
       </main>
     </div>
   )
