@@ -121,6 +121,7 @@ const marketingNavLinks = [
   { label: 'Features', to: '/features' },
   { label: 'Pricing', to: '/pricing' },
   { label: 'FAQ', to: '/faq' },
+  { label: 'About', to: '/about' },
 ]
 
 const faqs = [
@@ -450,7 +451,7 @@ export function Landing() {
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
-              <div className="inline-block px-4 py-1.5 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 text-sm font-semibold mb-4">
+              <div className="inline-block px-4 py-1.5 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-sm font-semibold mb-4">
                 USE CASES
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold">
@@ -471,7 +472,7 @@ export function Landing() {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
               >
-                <Card className="h-full text-center hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group border-2 hover:border-purple-200 dark:hover:border-purple-800">
+                <Card className="h-full text-center hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group border-2 hover:border-blue-200 dark:hover:border-blue-800">
                   <CardHeader className="pb-8">
                     <div className="text-6xl mb-6 group-hover:scale-110 transition-transform duration-300">{useCase.icon}</div>
                     <CardTitle className="text-xl mb-4">{useCase.title}</CardTitle>
@@ -503,7 +504,7 @@ export function Landing() {
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
-              <div className="inline-block px-4 py-1.5 rounded-full bg-cyan-100 dark:bg-cyan-900/30 text-cyan-700 dark:text-cyan-300 text-sm font-semibold mb-4">
+              <div className="inline-block px-4 py-1.5 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-sm font-semibold mb-4">
                 COMPARISON
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold">
@@ -624,7 +625,7 @@ export function Landing() {
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
-              <div className="inline-block px-4 py-1.5 rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 text-sm font-semibold mb-4">
+              <div className="inline-block px-4 py-1.5 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-sm font-semibold mb-4">
                 TESTIMONIALS
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold">
@@ -697,7 +698,7 @@ export function Landing() {
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
-              <div className="inline-block px-4 py-1.5 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 text-sm font-semibold mb-4">
+              <div className="inline-block px-4 py-1.5 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-sm font-semibold mb-4">
                 FAQ
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold">

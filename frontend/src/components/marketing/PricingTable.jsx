@@ -34,7 +34,7 @@ export function PricingTable() {
         viewport={{ once: true }}
         className="text-center mb-16"
       >
-        <div className="inline-block px-4 py-1.5 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 text-sm font-semibold mb-4">
+        <div className="inline-block px-4 py-1.5 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-sm font-semibold mb-4">
           PRICING
         </div>
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold">

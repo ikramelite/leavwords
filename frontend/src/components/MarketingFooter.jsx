@@ -17,6 +17,9 @@ export function MarketingFooter() {
                         <Link to="/refund-policy" className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors whitespace-nowrap">
                             Refund Policy
                         </Link>
+                        <Link to="/about" className="hover:text-slate-900 dark:hover:text-slate-200 transition-colors whitespace-nowrap">
+                            About Us
+                        </Link>
                     </div>
 
                     {/* Center - Copyright */}

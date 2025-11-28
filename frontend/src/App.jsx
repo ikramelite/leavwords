@@ -21,6 +21,7 @@ import { PrivacyPolicy } from '@/pages/PrivacyPolicy'
 import { TermsAndConditions } from '@/pages/TermsAndConditions'
 import { RefundPolicy } from '@/pages/RefundPolicy'
 import { FAQ } from '@/pages/FAQ'
+import { About } from '@/pages/About'
 import { Analytics } from '@/pages/dashboard/Analytics'
 import { Feedback } from '@/pages/dashboard/Feedback'
 import { Questions } from '@/pages/dashboard/Questions'
@@ -60,6 +61,7 @@ function App() {
             <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
             <Route path="/refund-policy" element={<RefundPolicy />} />
             <Route path="/faq" element={<FAQ />} />
+            <Route path="/about" element={<About />} />
 
             {/* Protected dashboard routes */}
             <Route

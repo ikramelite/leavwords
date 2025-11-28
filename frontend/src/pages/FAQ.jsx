@@ -13,6 +13,7 @@ const navLinks = [
     { label: 'Features', to: '/features' },
     { label: 'Pricing', to: '/pricing' },
     { label: 'FAQ', to: '/faq' },
+    { label: 'About', to: '/about' },
 ]
 
 const faqs = [
@@ -65,7 +66,7 @@ export function FAQ() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
                     >
-                        <div className="inline-block px-4 py-1.5 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 text-sm font-semibold mb-6">
+                        <div className="inline-block px-4 py-1.5 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-sm font-semibold mb-6">
                             SUPPORT & HELP
                         </div>
                         <h1 className="text-4xl font-bold leading-tight sm:text-6xl mb-6">

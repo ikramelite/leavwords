@@ -13,6 +13,7 @@ const navLinks = [
   { label: 'Features', to: '/features' },
   { label: 'Pricing', to: '/pricing' },
   { label: 'FAQ', to: '/faq' },
+  { label: 'About', to: '/about' },
 ]
 
 const proofPills = [
