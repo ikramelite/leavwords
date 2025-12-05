@@ -1,0 +1,24 @@
+[Unit]
+Description=Leavewords Backend Server
+After=network.target
+
+[Service]
+Type=simple
+User=fazla
+WorkingDirectory=/home/fazla/p/leavewords/server
+Environment=NODE_ENV=production
+EnvironmentFile=/home/fazla/p/leavewords/server/.env
+ExecStart=/usr/bin/node /home/fazla/p/leavewords/server/index.js
+Restart=always
+RestartSec=10
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=leavewords-backend
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+
